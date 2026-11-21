@@ -1,0 +1,95 @@
+{
+ "arch": "rescore",
+ "model": "lf",
+ "source_run": "v5_fixed_match_L2",
+ "tag": "ETHAMBUTOL",
+ "checkpoint": "outputs/model_weights_lf/v5_fixed_match_L2/ETHAMBUTOL/best.pt",
+ "drugs": [
+  "ETHAMBUTOL"
+ ],
+ "fold": 3,
+ "trained_regime": "off",
+ "mask_adds_no_parameters": true,
+ "n_params": 656897,
+ "split_file": "outputs/results/splits/heldout_2/MULTIDRUG.csv",
+ "val_ids_sha1": "a410b1aafccb",
+ "confound_mask": {
+  "rule": "known resistance gene (Big-TB DRUG_TO_LOCI or WHO Table 21 tier 1+2) of another drug and not of this one",
+  "n_loci": 19,
+  "n_hidden": {
+   "ETHAMBUTOL": 16
+  },
+  "kept_named": {
+   "ETHAMBUTOL": [
+    "embA",
+    "embB",
+    "embC"
+   ]
+  }
+ },
+ "val": {
+  "off": {
+   "macro_auc": 0.9587537727165699,
+   "per_drug": {
+    "ETHAMBUTOL": {
+     "n": 2396,
+     "n_R": 341,
+     "n_S": 2055,
+     "auc": 0.9587537727165699,
+     "auc_pr": 0.7917342912709266,
+     "sens": 0.9384164222873901,
+     "spec": 0.8900243309002434,
+     "threshold": 0.34
+    }
+   }
+  },
+  "fixed": {
+   "macro_auc": 0.9221161461566453,
+   "per_drug": {
+    "ETHAMBUTOL": {
+     "n": 2396,
+     "n_R": 341,
+     "n_S": 2055,
+     "auc": 0.9221161461566453,
+     "auc_pr": 0.6867725647530979,
+     "sens": 0.8299120234604106,
+     "spec": 0.9182481751824818,
+     "threshold": 0.17
+    }
+   }
+  }
+ },
+ "test": {
+  "off": {
+   "macro_auc": 0.8873344253621466,
+   "per_drug": {
+    "ETHAMBUTOL": {
+     "n": 3097,
+     "n_R": 1158,
+     "n_S": 1939,
+     "auc": 0.8873344253621466,
+     "auc_pr": 0.7408824775790732,
+     "sens": 0.9214162348877375,
+     "spec": 0.8086642599277978,
+     "threshold": 0.07
+    }
+   }
+  },
+  "fixed": {
+   "macro_auc": 0.8619821659046514,
+   "per_drug": {
+    "ETHAMBUTOL": {
+     "n": 3097,
+     "n_R": 1158,
+     "n_S": 1939,
+     "auc": 0.8619821659046514,
+     "auc_pr": 0.721363433658182,
+     "sens": 0.9084628670120898,
+     "spec": 0.7942238267148014,
+     "threshold": 0.06
+    }
+   }
+  }
+ },
+ "seconds": 4.9
+}

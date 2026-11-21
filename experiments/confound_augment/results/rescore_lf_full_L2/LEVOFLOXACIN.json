@@ -1,0 +1,94 @@
+{
+ "arch": "rescore",
+ "model": "lf",
+ "source_run": "v5_fixed_match_L2",
+ "tag": "LEVOFLOXACIN",
+ "checkpoint": "outputs/model_weights_lf/v5_fixed_match_L2/LEVOFLOXACIN/best.pt",
+ "drugs": [
+  "LEVOFLOXACIN"
+ ],
+ "fold": 1,
+ "trained_regime": "off",
+ "mask_adds_no_parameters": true,
+ "n_params": 656897,
+ "split_file": "outputs/results/splits/heldout_2/MULTIDRUG.csv",
+ "val_ids_sha1": "9bac17be55a7",
+ "confound_mask": {
+  "rule": "known resistance gene (Big-TB DRUG_TO_LOCI or WHO Table 21 tier 1+2) of another drug and not of this one",
+  "n_loci": 19,
+  "n_hidden": {
+   "LEVOFLOXACIN": 17
+  },
+  "kept_named": {
+   "LEVOFLOXACIN": [
+    "gyrA",
+    "gyrB"
+   ]
+  }
+ },
+ "val": {
+  "off": {
+   "macro_auc": 1.0,
+   "per_drug": {
+    "LEVOFLOXACIN": {
+     "n": 28,
+     "n_R": 9,
+     "n_S": 19,
+     "auc": 1.0,
+     "auc_pr": 1.0000000000000002,
+     "sens": 1.0,
+     "spec": 1.0,
+     "threshold": 0.9
+    }
+   }
+  },
+  "fixed": {
+   "macro_auc": 1.0,
+   "per_drug": {
+    "LEVOFLOXACIN": {
+     "n": 28,
+     "n_R": 9,
+     "n_S": 19,
+     "auc": 1.0,
+     "auc_pr": 1.0,
+     "sens": 1.0,
+     "spec": 1.0,
+     "threshold": 0.07
+    }
+   }
+  }
+ },
+ "test": {
+  "off": {
+   "macro_auc": 0.9142857142857144,
+   "per_drug": {
+    "LEVOFLOXACIN": {
+     "n": 129,
+     "n_R": 24,
+     "n_S": 105,
+     "auc": 0.9142857142857144,
+     "auc_pr": 0.6692782545204814,
+     "sens": 0.9583333333333334,
+     "spec": 0.8476190476190476,
+     "threshold": 0.93
+    }
+   }
+  },
+  "fixed": {
+   "macro_auc": 0.9861111111111112,
+   "per_drug": {
+    "LEVOFLOXACIN": {
+     "n": 129,
+     "n_R": 24,
+     "n_S": 105,
+     "auc": 0.9861111111111112,
+     "auc_pr": 0.9488448901755354,
+     "sens": 1.0,
+     "spec": 0.9238095238095239,
+     "threshold": 0.07
+    }
+   }
+  }
+ },
+ "seconds": 1.7
+}

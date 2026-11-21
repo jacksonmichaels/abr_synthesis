@@ -1,0 +1,96 @@
+{
+ "arch": "rescore",
+ "model": "lf",
+ "source_run": "v5_fixed_match_L2",
+ "tag": "ETHIONAMIDE",
+ "checkpoint": "outputs/model_weights_lf/v5_fixed_match_L2/ETHIONAMIDE/best.pt",
+ "drugs": [
+  "ETHIONAMIDE"
+ ],
+ "fold": 2,
+ "trained_regime": "off",
+ "mask_adds_no_parameters": true,
+ "n_params": 656897,
+ "split_file": "outputs/results/splits/heldout_2/MULTIDRUG.csv",
+ "val_ids_sha1": "f4006b127d52",
+ "confound_mask": {
+  "rule": "known resistance gene (Big-TB DRUG_TO_LOCI or WHO Table 21 tier 1+2) of another drug and not of this one",
+  "n_loci": 19,
+  "n_hidden": {
+   "ETHIONAMIDE": 15
+  },
+  "kept_named": {
+   "ETHIONAMIDE": [
+    "ethA",
+    "ethR",
+    "fabG1",
+    "inhA"
+   ]
+  }
+ },
+ "val": {
+  "off": {
+   "macro_auc": 0.8789185540722964,
+   "per_drug": {
+    "ETHIONAMIDE": {
+     "n": 349,
+     "n_R": 113,
+     "n_S": 236,
+     "auc": 0.8789185540722964,
+     "auc_pr": 0.8203276361496606,
+     "sens": 0.8407079646017699,
+     "spec": 0.8008474576271186,
+     "threshold": 0.26
+    }
+   }
+  },
+  "fixed": {
+   "macro_auc": 0.8199152542372881,
+   "per_drug": {
+    "ETHIONAMIDE": {
+     "n": 349,
+     "n_R": 113,
+     "n_S": 236,
+     "auc": 0.8199152542372881,
+     "auc_pr": 0.74597153881735,
+     "sens": 0.8230088495575221,
+     "spec": 0.7457627118644068,
+     "threshold": 0.54
+    }
+   }
+  }
+ },
+ "test": {
+  "off": {
+   "macro_auc": 0.6980843568038362,
+   "per_drug": {
+    "ETHIONAMIDE": {
+     "n": 596,
+     "n_R": 214,
+     "n_S": 382,
+     "auc": 0.6980843568038362,
+     "auc_pr": 0.5649693953220667,
+     "sens": 0.7570093457943925,
+     "spec": 0.549738219895288,
+     "threshold": 0.21
+    }
+   }
+  },
+  "fixed": {
+   "macro_auc": 0.6779187258403876,
+   "per_drug": {
+    "ETHIONAMIDE": {
+     "n": 596,
+     "n_R": 214,
+     "n_S": 382,
+     "auc": 0.6779187258403876,
+     "auc_pr": 0.519029412310091,
+     "sens": 0.8037383177570093,
+     "spec": 0.5837696335078534,
+     "threshold": 0.72
+    }
+   }
+  }
+ },
+ "seconds": 2.2
+}

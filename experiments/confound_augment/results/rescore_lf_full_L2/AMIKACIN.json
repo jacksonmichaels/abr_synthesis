@@ -1,0 +1,94 @@
+{
+ "arch": "rescore",
+ "model": "lf",
+ "source_run": "v5_fixed_match_L2",
+ "tag": "AMIKACIN",
+ "checkpoint": "outputs/model_weights_lf/v5_fixed_match_L2/AMIKACIN/best.pt",
+ "drugs": [
+  "AMIKACIN"
+ ],
+ "fold": 0,
+ "trained_regime": "off",
+ "mask_adds_no_parameters": true,
+ "n_params": 656897,
+ "split_file": "outputs/results/splits/heldout_2/MULTIDRUG.csv",
+ "val_ids_sha1": "0bcd6c7991f1",
+ "confound_mask": {
+  "rule": "known resistance gene (Big-TB DRUG_TO_LOCI or WHO Table 21 tier 1+2) of another drug and not of this one",
+  "n_loci": 19,
+  "n_hidden": {
+   "AMIKACIN": 17
+  },
+  "kept_named": {
+   "AMIKACIN": [
+    "eis",
+    "rrs"
+   ]
+  }
+ },
+ "val": {
+  "off": {
+   "macro_auc": 0.9193074594979527,
+   "per_drug": {
+    "AMIKACIN": {
+     "n": 493,
+     "n_R": 82,
+     "n_S": 411,
+     "auc": 0.9193074594979527,
+     "auc_pr": 0.8079364675704943,
+     "sens": 0.8170731707317073,
+     "spec": 0.8880778588807786,
+     "threshold": 0.59
+    }
+   }
+  },
+  "fixed": {
+   "macro_auc": 0.8144917215595514,
+   "per_drug": {
+    "AMIKACIN": {
+     "n": 493,
+     "n_R": 82,
+     "n_S": 411,
+     "auc": 0.8144917215595514,
+     "auc_pr": 0.6815913725104287,
+     "sens": 0.6097560975609756,
+     "spec": 0.9854014598540146,
+     "threshold": 0.12
+    }
+   }
+  }
+ },
+ "test": {
+  "off": {
+   "macro_auc": 0.9017182417796721,
+   "per_drug": {
+    "AMIKACIN": {
+     "n": 1221,
+     "n_R": 318,
+     "n_S": 903,
+     "auc": 0.9017182417796721,
+     "auc_pr": 0.8511347148104539,
+     "sens": 0.7767295597484277,
+     "spec": 0.9723145071982281,
+     "threshold": 0.16
+    }
+   }
+  },
+  "fixed": {
+   "macro_auc": 0.8917949950200936,
+   "per_drug": {
+    "AMIKACIN": {
+     "n": 1221,
+     "n_R": 318,
+     "n_S": 903,
+     "auc": 0.8917949950200936,
+     "auc_pr": 0.8341576670741667,
+     "sens": 0.789308176100629,
+     "spec": 0.9745293466223699,
+     "threshold": 0.12
+    }
+   }
+  }
+ },
+ "seconds": 2.6
+}

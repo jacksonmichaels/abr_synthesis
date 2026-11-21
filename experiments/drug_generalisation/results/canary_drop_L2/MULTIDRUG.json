@@ -1,0 +1,1659 @@
+{
+ "arch": "drugfusion",
+ "arm": "A3",
+ "tag": "MULTIDRUG",
+ "drugs": [
+  "ISONIAZID",
+  "RIFAMPICIN",
+  "ETHAMBUTOL",
+  "PYRAZINAMIDE",
+  "STREPTOMYCIN",
+  "KANAMYCIN",
+  "AMIKACIN",
+  "CAPREOMYCIN",
+  "LEVOFLOXACIN",
+  "MOXIFLOXACIN",
+  "ETHIONAMIDE",
+  "OFLOXACIN",
+  "PROTHIONAMIDE",
+  "PARA-AMINOSALICYLIC_ACID",
+  "CYCLOSERINE",
+  "AMOXICILLIN",
+  "RIFABUTIN"
+ ],
+ "trained_drugs": [
+  "ISONIAZID",
+  "RIFAMPICIN",
+  "ETHAMBUTOL",
+  "PYRAZINAMIDE",
+  "STREPTOMYCIN",
+  "KANAMYCIN",
+  "AMIKACIN",
+  "CAPREOMYCIN",
+  "LEVOFLOXACIN",
+  "MOXIFLOXACIN",
+  "ETHIONAMIDE"
+ ],
+ "held_out_drug": null,
+ "held_out_drugs": [
+  "OFLOXACIN",
+  "PROTHIONAMIDE",
+  "PARA-AMINOSALICYLIC_ACID",
+  "CYCLOSERINE",
+  "AMOXICILLIN",
+  "RIFABUTIN"
+ ],
+ "held_out_all": [
+  {
+   "drug": "OFLOXACIN",
+   "nearest_trained_drug": "LEVOFLOXACIN",
+   "nearest_cosine": 0.8993944818793572,
+   "own_features": {
+    "n": 1387,
+    "n_R": 389,
+    "n_S": 998,
+    "auc": 0.8048346049425328,
+    "auc_pr": 0.594342947508051,
+    "sens": 0.7095115681233933,
+    "spec": 0.7615230460921844,
+    "threshold": 0.35000000000000003,
+    "control": {
+     "restricted_to_susceptible": [
+      "LEVOFLOXACIN",
+      "MOXIFLOXACIN"
+     ],
+     "n": 95,
+     "n_R": 4,
+     "n_S": 91,
+     "auc": 0.6401098901098901,
+     "auc_pr": 0.30542887345212927,
+     "sens": 0.75,
+     "spec": 0.5604395604395604,
+     "threshold": 0.53
+    }
+   },
+   "nearest_classmate_baseline": {
+    "n": 1387,
+    "n_R": 389,
+    "n_S": 998,
+    "auc": 0.7969731236251424,
+    "auc_pr": 0.5693033795166398,
+    "sens": 0.794344473007712,
+    "spec": 0.6643286573146292,
+    "threshold": 0.26
+   },
+   "cv_auc_mean": 0.8861538461538462
+  },
+  {
+   "drug": "PROTHIONAMIDE",
+   "nearest_trained_drug": "ETHIONAMIDE",
+   "nearest_cosine": 0.8778589835448564,
+   "own_features": {
+    "n": 400,
+    "n_R": 140,
+    "n_S": 260,
+    "auc": 0.6164697802197803,
+    "auc_pr": 0.44933327404806417,
+    "sens": 0.4714285714285714,
+    "spec": 0.7423076923076923,
+    "threshold": 0.29,
+    "control": {
+     "restricted_to_susceptible": [
+      "ETHIONAMIDE"
+     ],
+     "n": 2,
+     "n_R": 0,
+     "n_S": 2,
+     "auc": NaN,
+     "auc_pr": NaN,
+     "sens": NaN,
+     "spec": NaN,
+     "threshold": NaN
+    }
+   },
+   "nearest_classmate_baseline": {
+    "n": 400,
+    "n_R": 140,
+    "n_S": 260,
+    "auc": 0.6142170329670329,
+    "auc_pr": 0.4518090003034418,
+    "sens": 0.9285714285714286,
+    "spec": 0.25769230769230766,
+    "threshold": 0.61
+   },
+   "cv_auc_mean": 0.5416666666666667
+  },
+  {
+   "drug": "PARA-AMINOSALICYLIC_ACID",
+   "nearest_trained_drug": "PYRAZINAMIDE",
+   "nearest_cosine": 0.6000302888535343,
+   "own_features": {
+    "n": 307,
+    "n_R": 31,
+    "n_S": 276,
+    "auc": 0.6518232819074333,
+    "auc_pr": 0.13754298622864763,
+    "sens": 0.9354838709677419,
+    "spec": 0.39492753623188404,
+    "threshold": 0.03,
+    "control": {
+     "restricted_to_susceptible": [
+      "ISONIAZID",
+      "RIFAMPICIN"
+     ],
+     "n": 13,
+     "n_R": 0,
+     "n_S": 13,
+     "auc": NaN,
+     "auc_pr": NaN,
+     "sens": NaN,
+     "spec": NaN,
+     "threshold": NaN
+    }
+   },
+   "nearest_classmate_baseline": {
+    "n": 307,
+    "n_R": 31,
+    "n_S": 276,
+    "auc": 0.7272089761570827,
+    "auc_pr": 0.2074756247021628,
+    "sens": 0.7419354838709677,
+    "spec": 0.6231884057971014,
+    "threshold": 0.05
+   },
+   "cv_auc_mean": 0.6872278664731495
+  },
+  {
+   "drug": "CYCLOSERINE",
+   "nearest_trained_drug": "PYRAZINAMIDE",
+   "nearest_cosine": 0.6159663520076314,
+   "own_features": {
+    "n": 240,
+    "n_R": 68,
+    "n_S": 172,
+    "auc": 0.7233242134062928,
+    "auc_pr": 0.4616444300101883,
+    "sens": 0.7794117647058824,
+    "spec": 0.563953488372093,
+    "threshold": 0.02,
+    "control": {
+     "restricted_to_susceptible": [
+      "ISONIAZID",
+      "RIFAMPICIN"
+     ],
+     "n": 12,
+     "n_R": 0,
+     "n_S": 12,
+     "auc": NaN,
+     "auc_pr": NaN,
+     "sens": NaN,
+     "spec": NaN,
+     "threshold": NaN
+    }
+   },
+   "nearest_classmate_baseline": {
+    "n": 240,
+    "n_R": 68,
+    "n_S": 172,
+    "auc": 0.5886627906976744,
+    "auc_pr": 0.348766446619367,
+    "sens": 1.0,
+    "spec": 0.2965116279069767,
+    "threshold": 0.11
+   },
+   "cv_auc_mean": 0.68625
+  },
+  {
+   "drug": "AMOXICILLIN",
+   "nearest_trained_drug": "PYRAZINAMIDE",
+   "nearest_cosine": 0.4529696090537947,
+   "own_features": {
+    "n": 149,
+    "n_R": 10,
+    "n_S": 139,
+    "auc": 0.6273381294964029,
+    "auc_pr": 0.10020196384657987,
+    "sens": 0.9,
+    "spec": 0.38848920863309355,
+    "threshold": 0.04,
+    "control": {
+     "restricted_to_susceptible": [
+      "ISONIAZID",
+      "RIFAMPICIN"
+     ],
+     "n": 1,
+     "n_R": 0,
+     "n_S": 1,
+     "auc": NaN,
+     "auc_pr": NaN,
+     "sens": NaN,
+     "spec": NaN,
+     "threshold": NaN
+    }
+   },
+   "nearest_classmate_baseline": {
+    "n": 149,
+    "n_R": 10,
+    "n_S": 139,
+    "auc": 0.5755395683453237,
+    "auc_pr": 0.09012201271824509,
+    "sens": 0.8,
+    "spec": 0.47482014388489213,
+    "threshold": 0.08
+   },
+   "cv_auc_mean": 0.23529411764705882
+  },
+  {
+   "drug": "RIFABUTIN",
+   "nearest_trained_drug": "RIFAMPICIN",
+   "nearest_cosine": 0.973424030446836,
+   "own_features": {
+    "n": 124,
+    "n_R": 68,
+    "n_S": 56,
+    "auc": 0.8879989495798318,
+    "auc_pr": 0.909679213145038,
+    "sens": 0.9558823529411765,
+    "spec": 0.6607142857142857,
+    "threshold": 0.03,
+    "control": {
+     "restricted_to_susceptible": [
+      "RIFAMPICIN"
+     ],
+     "n": 38,
+     "n_R": 1,
+     "n_S": 37,
+     "auc": 1.0,
+     "auc_pr": 1.0,
+     "sens": 1.0,
+     "spec": 0.972972972972973,
+     "threshold": 0.01
+    }
+   },
+   "nearest_classmate_baseline": {
+    "n": 124,
+    "n_R": 68,
+    "n_S": 56,
+    "auc": 0.9021796218487395,
+    "auc_pr": 0.9238557552773894,
+    "sens": 0.9411764705882353,
+    "spec": 0.7142857142857143,
+    "threshold": 0.02
+   },
+   "cv_auc_mean": 0.826602564102564
+  }
+ ],
+ "single_task": false,
+ "n_params": 881281,
+ "n_isolates": 17941,
+ "token_width": 66,
+ "channels": [
+  "dna:A",
+  "dna:C",
+  "dna:T",
+  "dna:G",
+  "dna:-",
+  "dna:N",
+  "regulatory:A",
+  "regulatory:C",
+  "regulatory:T",
+  "regulatory:G",
+  "regulatory:-",
+  "regulatory:N",
+  "bio:molecular_weight",
+  "bio:isoelectric_point",
+  "bio:hydrophobicity",
+  "d_bio:molecular_weight",
+  "d_bio:isoelectric_point",
+  "d_bio:hydrophobicity",
+  "consequence:synonymous",
+  "consequence:missense",
+  "consequence:nonsense",
+  "consequence:other",
+  "phase:0",
+  "phase:1",
+  "phase:2",
+  "is_null",
+  "residue:A",
+  "residue:C",
+  "residue:D",
+  "residue:E",
+  "residue:F",
+  "residue:G",
+  "residue:H",
+  "residue:I",
+  "residue:K",
+  "residue:L",
+  "residue:M",
+  "residue:N",
+  "residue:P",
+  "residue:Q",
+  "residue:R",
+  "residue:S",
+  "residue:T",
+  "residue:V",
+  "residue:W",
+  "residue:Y",
+  "residue:*",
+  "residue:-",
+  "residue:X",
+  "site_proximity:ISONIAZID",
+  "site_proximity:RIFAMPICIN",
+  "site_proximity:ETHAMBUTOL",
+  "site_proximity:PYRAZINAMIDE",
+  "site_proximity:STREPTOMYCIN",
+  "site_proximity:KANAMYCIN",
+  "site_proximity:AMIKACIN",
+  "site_proximity:CAPREOMYCIN",
+  "site_proximity:LEVOFLOXACIN",
+  "site_proximity:MOXIFLOXACIN",
+  "site_proximity:ETHIONAMIDE",
+  "site_proximity:OFLOXACIN",
+  "site_proximity:PROTHIONAMIDE",
+  "site_proximity:PARA-AMINOSALICYLIC_ACID",
+  "site_proximity:CYCLOSERINE",
+  "site_proximity:AMOXICILLIN",
+  "site_proximity:RIFABUTIN"
+ ],
+ "drug_features": {
+  "set": null,
+  "shuffle_seed": null,
+  "repr": "genes_dense",
+  "kind": "dense_tokens",
+  "drugs": [
+   "ISONIAZID",
+   "RIFAMPICIN",
+   "ETHAMBUTOL",
+   "PYRAZINAMIDE",
+   "STREPTOMYCIN",
+   "KANAMYCIN",
+   "AMIKACIN",
+   "CAPREOMYCIN",
+   "LEVOFLOXACIN",
+   "MOXIFLOXACIN",
+   "ETHIONAMIDE",
+   "OFLOXACIN",
+   "PROTHIONAMIDE",
+   "PARA-AMINOSALICYLIC_ACID",
+   "CYCLOSERINE",
+   "AMOXICILLIN",
+   "RIFABUTIN"
+  ],
+  "d_feat": 64,
+  "n_tokens": 1,
+  "field_names": [
+   "type:gene",
+   "type:chem",
+   "type:class",
+   "gene:ec1:1",
+   "gene:ec1:2",
+   "gene:ec1:3",
+   "gene:ec1:4",
+   "gene:ec1:5",
+   "gene:ec1:6",
+   "gene:ec1:7",
+   "gene:ec2:1.-",
+   "gene:ec2:1.1",
+   "gene:ec2:1.11",
+   "gene:ec2:1.3",
+   "gene:ec2:2.1",
+   "gene:ec2:2.4",
+   "gene:ec2:2.7",
+   "gene:ec2:3.5",
+   "gene:ec2:5.99",
+   "gene:ec3:1.-.-",
+   "gene:ec3:1.1.1",
+   "gene:ec3:1.11.1",
+   "gene:ec3:1.3.1",
+   "gene:ec3:2.1.1",
+   "gene:ec3:2.4.2",
+   "gene:ec3:2.7.7",
+   "gene:ec3:3.5.1",
+   "gene:ec3:5.99.1",
+   "gene:cat:cell wall and cell processes",
+   "gene:cat:information pathways",
+   "gene:cat:intermediary metabolism and respiration",
+   "gene:cat:lipid metabolism",
+   "gene:cat:regulatory proteins",
+   "gene:cat:stable RNAs",
+   "gene:cat:virulence, detoxification, adaptation",
+   "gene:ess:ES",
+   "gene:ess:ESD",
+   "gene:ess:GD",
+   "gene:ess:NE",
+   "gene:ess:GA",
+   "gene:ess:Uncertain",
+   "gene:ess:none",
+   "gene:is_target",
+   "gene:is_activator",
+   "gene:has_structure",
+   "gene:prox_closest",
+   "gene:frac_within_8A",
+   "chem:mw",
+   "chem:xlogp",
+   "chem:tpsa",
+   "chem:hbd",
+   "chem:hba",
+   "chem:rotb",
+   "class:aminoglycoside",
+   "class:beta-lactam",
+   "class:d-alanine analogue",
+   "class:ethylenediamine",
+   "class:fluoroquinolone",
+   "class:folate antagonist",
+   "class:hydrazide",
+   "class:nicotinamide analogue",
+   "class:polypeptide",
+   "class:rifamycin",
+   "class:thioamide"
+  ],
+  "spans": {
+   "type": [
+    0,
+    3
+   ],
+   "gene": [
+    3,
+    47
+   ],
+   "chem": [
+    47,
+    53
+   ],
+   "class": [
+    53,
+    64
+   ]
+  },
+  "vocab": {
+   "ec1": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "ec2": [
+    "1.-",
+    "1.1",
+    "1.11",
+    "1.3",
+    "2.1",
+    "2.4",
+    "2.7",
+    "3.5",
+    "5.99"
+   ],
+   "ec3": [
+    "1.-.-",
+    "1.1.1",
+    "1.11.1",
+    "1.3.1",
+    "2.1.1",
+    "2.4.2",
+    "2.7.7",
+    "3.5.1",
+    "5.99.1"
+   ],
+   "category": [
+    "cell wall and cell processes",
+    "information pathways",
+    "intermediary metabolism and respiration",
+    "lipid metabolism",
+    "regulatory proteins",
+    "stable RNAs",
+    "virulence, detoxification, adaptation"
+   ],
+   "essential": [
+    "ES",
+    "ESD",
+    "GD",
+    "NE",
+    "GA",
+    "Uncertain"
+   ],
+   "genes": [
+    "eis",
+    "embA",
+    "embB",
+    "embC",
+    "ethA",
+    "ethR",
+    "fabG1",
+    "gid",
+    "gyrA",
+    "gyrB",
+    "inhA",
+    "katG",
+    "pncA",
+    "rpoB",
+    "rpoC",
+    "rpsL",
+    "rrl",
+    "rrs",
+    "tlyA"
+   ],
+   "gene_identity": false
+  },
+  "scaler": {
+   "chem": [
+    [
+     411.7191162109375,
+     -2.2772724628448486,
+     178.8000030517578,
+     6.045454502105713,
+     9.227272987365723,
+     5.318181991577148
+    ],
+    [
+     225.64117431640625,
+     4.191732406616211,
+     122.8653793334961,
+     5.020207405090332,
+     5.441271781921387,
+     3.4130280017852783
+    ]
+   ]
+  },
+  "tokens_per_drug": {
+   "ISONIAZID": 2,
+   "RIFAMPICIN": 2,
+   "ETHAMBUTOL": 3,
+   "PYRAZINAMIDE": 1,
+   "STREPTOMYCIN": 3,
+   "KANAMYCIN": 1,
+   "AMIKACIN": 2,
+   "CAPREOMYCIN": 3,
+   "LEVOFLOXACIN": 2,
+   "MOXIFLOXACIN": 2,
+   "ETHIONAMIDE": 3,
+   "OFLOXACIN": 2,
+   "PROTHIONAMIDE": 4,
+   "PARA-AMINOSALICYLIC_ACID": 0,
+   "CYCLOSERINE": 0,
+   "AMOXICILLIN": 0,
+   "RIFABUTIN": 2
+  },
+  "cat_names": [
+   "ec1",
+   "ec2",
+   "ec3",
+   "category",
+   "essential"
+  ],
+  "cat_sizes": [
+   8,
+   10,
+   10,
+   8,
+   7
+  ],
+  "cont_names": [
+   "is_target",
+   "is_activator",
+   "has_structure",
+   "prox_closest",
+   "frac_within_8A"
+  ]
+ },
+ "frozen_tower": false,
+ "tower_weights": null,
+ "mask_confounders": false,
+ "confound_mask": null,
+ "target_mask": null,
+ "gi_bias": null,
+ "tokens": {
+  "loci": [
+   "eis",
+   "embA",
+   "embB",
+   "embC",
+   "ethA",
+   "ethR",
+   "fabG1",
+   "gid",
+   "gyrA",
+   "gyrB",
+   "inhA",
+   "katG",
+   "pncA",
+   "rpoB",
+   "rpoC",
+   "rpsL",
+   "rrl",
+   "rrs",
+   "tlyA"
+  ],
+  "regulatory": [
+   "inhA",
+   "katG",
+   "rpoB",
+   "rpoC",
+   "embC",
+   "embA",
+   "pncA",
+   "rpsL",
+   "rrs",
+   "gid",
+   "eis",
+   "tlyA",
+   "rrl",
+   "gyrB",
+   "gyrA",
+   "ethA",
+   "ethR"
+  ],
+  "drugs": [
+   "ISONIAZID",
+   "RIFAMPICIN",
+   "ETHAMBUTOL",
+   "PYRAZINAMIDE",
+   "STREPTOMYCIN",
+   "KANAMYCIN",
+   "AMIKACIN",
+   "CAPREOMYCIN",
+   "LEVOFLOXACIN",
+   "MOXIFLOXACIN",
+   "ETHIONAMIDE",
+   "OFLOXACIN",
+   "PROTHIONAMIDE",
+   "PARA-AMINOSALICYLIC_ACID",
+   "CYCLOSERINE",
+   "AMOXICILLIN",
+   "RIFABUTIN"
+  ],
+  "max_variants": 16,
+  "drop_synonymous": true,
+  "keep_residue": true,
+  "token_channels": 49,
+  "genotype_dir": "/project/pi_annagreen_umass_edu/saishradha/project_data_curation/genomic_data/aligned",
+  "regulatory_dir": "/scratch3/workspace/jacksonmicha_umass_edu-abr_synthesis/slim/modalities/regulatory/aligned_atg",
+  "phenotype_csv": "/home/jacksonmicha_umass_edu/abr_workspace/data/master_resistance_table_updated.csv",
+  "n_isolates": 17942,
+  "built": "2026-11-19 04:21:20",
+  "seconds": 97.0
+ },
+ "capacity": {
+  "null_token": "projected",
+  "prox_mode": "per_drug",
+  "d_model": 128,
+  "nhead": 4,
+  "dropout": 0.1,
+  "enc_layers": 2,
+  "enc_dim_ff": 256,
+  "fusion_layers": 2,
+  "fusion_dim_ff": 256,
+  "pos_dims": 32,
+  "locus_encoder": "adapter",
+  "summary_norm": "keyed",
+  "hidden": 256,
+  "d_block": 32,
+  "drug_hidden": 128,
+  "head_hidden": 256,
+  "drug_dropout": 0.1,
+  "drug_d": 0,
+  "drug_encoder": 1,
+  "n_latents": 8,
+  "latent_layers": 1,
+  "drug_block_dropout": 0.3,
+  "drug_block_ablate": ""
+ },
+ "max_variants": 16,
+ "distance": {
+  "drugs": [
+   "ISONIAZID",
+   "RIFAMPICIN",
+   "ETHAMBUTOL",
+   "PYRAZINAMIDE",
+   "STREPTOMYCIN",
+   "KANAMYCIN",
+   "AMIKACIN",
+   "CAPREOMYCIN",
+   "LEVOFLOXACIN",
+   "MOXIFLOXACIN",
+   "ETHIONAMIDE",
+   "OFLOXACIN",
+   "PROTHIONAMIDE",
+   "PARA-AMINOSALICYLIC_ACID",
+   "CYCLOSERINE",
+   "AMOXICILLIN",
+   "RIFABUTIN"
+  ],
+  "length_A": 10.0,
+  "missing": -1.0
+ },
+ "drop_synonymous": true,
+ "keep_residue": true,
+ "protocol": {
+  "epochs": 8,
+  "patience": 4,
+  "min_epochs": 2,
+  "min_delta": 0.0001,
+  "batch_size": 128,
+  "monitor": "auc_trained_drugs",
+  "lr": 0.00012340980408667956,
+  "weight_decay": 0.0,
+  "seed": 0
+ },
+ "split_file": "outputs/results/splits/heldout_2/MULTIDRUG.csv",
+ "cv_folds": [
+  {
+   "fold": 0,
+   "best_epoch": 8,
+   "macro_auc": 0.8095468901723768,
+   "macro_auc_trained_drugs": 0.8999183701715565,
+   "per_drug": {
+    "ISONIAZID": {
+     "n": 2790,
+     "n_R": 768,
+     "n_S": 2022,
+     "auc": 0.9764491633696011,
+     "auc_pr": 0.965222561593802,
+     "sens": 0.9127604166666666,
+     "spec": 0.9831849653808111,
+     "threshold": 0.11,
+     "control": {
+      "restricted_to_susceptible": [
+       "RIFAMPICIN"
+      ],
+      "n": 2176,
+      "n_R": 207,
+      "n_S": 1969,
+      "auc": 0.9448529501966471,
+      "auc_pr": 0.8508414402758875,
+      "sens": 0.8888888888888888,
+      "spec": 0.925850685627222,
+      "threshold": 0.84
+     }
+    },
+    "RIFAMPICIN": {
+     "n": 2810,
+     "n_R": 597,
+     "n_S": 2213,
+     "auc": 0.9807532919909081,
+     "auc_pr": 0.954140624153814,
+     "sens": 0.9430485762144054,
+     "spec": 0.9755987347492092,
+     "threshold": 0.31,
+     "control": {
+      "restricted_to_susceptible": [
+       "RIFABUTIN"
+      ],
+      "n": 104,
+      "n_R": 40,
+      "n_S": 64,
+      "auc": 0.9009765624999999,
+      "auc_pr": 0.8346718122162847,
+      "sens": 0.925,
+      "spec": 0.875,
+      "threshold": 0.06
+     }
+    },
+    "ETHAMBUTOL": {
+     "n": 2373,
+     "n_R": 359,
+     "n_S": 2014,
+     "auc": 0.9498406696301378,
+     "auc_pr": 0.7968412916509868,
+     "sens": 0.9108635097493036,
+     "spec": 0.8882820258192652,
+     "threshold": 0.5700000000000001,
+     "control": {
+      "restricted_to_susceptible": [
+       "ISONIAZID",
+       "RIFAMPICIN"
+      ],
+      "n": 1613,
+      "n_R": 17,
+      "n_S": 1596,
+      "auc": 0.7709531180893409,
+      "auc_pr": 0.07432790924536789,
+      "sens": 0.6470588235294118,
+      "spec": 0.7713032581453634,
+      "threshold": 0.93
+     }
+    },
+    "PYRAZINAMIDE": {
+     "n": 2091,
+     "n_R": 275,
+     "n_S": 1816,
+     "auc": 0.9443902683219864,
+     "auc_pr": 0.7409941629825147,
+     "sens": 0.8836363636363637,
+     "spec": 0.9162995594713657,
+     "threshold": 0.51,
+     "control": {
+      "restricted_to_susceptible": [
+       "ISONIAZID",
+       "RIFAMPICIN"
+      ],
+      "n": 1449,
+      "n_R": 25,
+      "n_S": 1424,
+      "auc": 0.8551404494382022,
+      "auc_pr": 0.3915030940632244,
+      "sens": 0.68,
+      "spec": 0.851123595505618,
+      "threshold": 0.92
+     }
+    },
+    "STREPTOMYCIN": {
+     "n": 1143,
+     "n_R": 268,
+     "n_S": 875,
+     "auc": 0.9186204690831556,
+     "auc_pr": 0.7740152886327338,
+     "sens": 0.8843283582089553,
+     "spec": 0.8285714285714285,
+     "threshold": 0.45,
+     "control": {
+      "restricted_to_susceptible": [
+       "KANAMYCIN",
+       "AMIKACIN"
+      ],
+      "n": 237,
+      "n_R": 71,
+      "n_S": 166,
+      "auc": 0.8500339385711861,
+      "auc_pr": 0.72032100046803,
+      "sens": 0.704225352112676,
+      "spec": 0.8493975903614458,
+      "threshold": 0.26
+     }
+    },
+    "KANAMYCIN": {
+     "n": 541,
+     "n_R": 90,
+     "n_S": 451,
+     "auc": 0.9445553091894556,
+     "auc_pr": 0.8554899373234018,
+     "sens": 0.8888888888888888,
+     "spec": 0.8625277161862528,
+     "threshold": 0.38,
+     "control": {
+      "restricted_to_susceptible": [
+       "STREPTOMYCIN",
+       "AMIKACIN"
+      ],
+      "n": 167,
+      "n_R": 1,
+      "n_S": 166,
+      "auc": 0.9457831325301205,
+      "auc_pr": 0.1,
+      "sens": 1.0,
+      "spec": 0.9457831325301205,
+      "threshold": 0.37
+     }
+    },
+    "AMIKACIN": {
+     "n": 493,
+     "n_R": 82,
+     "n_S": 411,
+     "auc": 0.8842947006112397,
+     "auc_pr": 0.7519022868324456,
+     "sens": 0.6585365853658537,
+     "spec": 0.9124087591240876,
+     "threshold": 0.22,
+     "control": {
+      "restricted_to_susceptible": [
+       "STREPTOMYCIN",
+       "KANAMYCIN"
+      ],
+      "n": 166,
+      "n_R": 0,
+      "n_S": 166,
+      "auc": NaN,
+      "auc_pr": NaN,
+      "sens": NaN,
+      "spec": NaN,
+      "threshold": NaN
+     }
+    },
+    "CAPREOMYCIN": {
+     "n": 508,
+     "n_R": 88,
+     "n_S": 420,
+     "auc": 0.8912472943722943,
+     "auc_pr": 0.7200337963570067,
+     "sens": 0.8295454545454546,
+     "spec": 0.7785714285714286,
+     "threshold": 0.49,
+     "control": {
+      "restricted_to_susceptible": [
+       "ISONIAZID",
+       "RIFAMPICIN"
+      ],
+      "n": 178,
+      "n_R": 2,
+      "n_S": 176,
+      "auc": 0.9176136363636364,
+      "auc_pr": 0.13703703703703704,
+      "sens": 1.0,
+      "spec": 0.8579545454545454,
+      "threshold": 0.8
+     }
+    },
+    "LEVOFLOXACIN": {
+     "n": 28,
+     "n_R": 13,
+     "n_S": 15,
+     "auc": 0.7230769230769231,
+     "auc_pr": 0.7355637832834785,
+     "sens": 0.5384615384615384,
+     "spec": 0.9333333333333333,
+     "threshold": 0.23,
+     "control": {
+      "restricted_to_susceptible": [
+       "MOXIFLOXACIN",
+       "OFLOXACIN"
+      ],
+      "n": 13,
+      "n_R": 3,
+      "n_S": 10,
+      "auc": 0.5333333333333333,
+      "auc_pr": 0.28968253968253965,
+      "sens": 1.0,
+      "spec": 0.4,
+      "threshold": 0.44
+     }
+    },
+    "MOXIFLOXACIN": {
+     "n": 400,
+     "n_R": 30,
+     "n_S": 370,
+     "auc": 0.8693243243243243,
+     "auc_pr": 0.36288863506487956,
+     "sens": 0.8,
+     "spec": 0.827027027027027,
+     "threshold": 0.37,
+     "control": {
+      "restricted_to_susceptible": [
+       "LEVOFLOXACIN",
+       "OFLOXACIN"
+      ],
+      "n": 10,
+      "n_R": 0,
+      "n_S": 10,
+      "auc": NaN,
+      "auc_pr": NaN,
+      "sens": NaN,
+      "spec": NaN,
+      "threshold": NaN
+     }
+    },
+    "ETHIONAMIDE": {
+     "n": 316,
+     "n_R": 107,
+     "n_S": 209,
+     "auc": 0.8165496579170951,
+     "auc_pr": 0.6971218670521929,
+     "sens": 0.6915887850467289,
+     "spec": 0.799043062200957,
+     "threshold": 0.4,
+     "control": {
+      "restricted_to_susceptible": [
+       "PROTHIONAMIDE"
+      ],
+      "n": 0,
+      "n_R": 0,
+      "n_S": 0,
+      "auc": NaN,
+      "auc_pr": NaN,
+      "sens": NaN,
+      "spec": NaN,
+      "threshold": NaN
+     }
+    },
+    "OFLOXACIN": {
+     "n": 415,
+     "n_R": 90,
+     "n_S": 325,
+     "auc": 0.8861538461538462,
+     "auc_pr": 0.7106840973576977,
+     "sens": 0.8222222222222222,
+     "spec": 0.8061538461538462,
+     "threshold": 0.56,
+     "control": {
+      "restricted_to_susceptible": [
+       "LEVOFLOXACIN",
+       "MOXIFLOXACIN"
+      ],
+      "n": 11,
+      "n_R": 1,
+      "n_S": 10,
+      "auc": 0.0,
+      "auc_pr": 0.09090909090909091,
+      "sens": 0.0,
+      "spec": 1.0,
+      "threshold": 0.0
+     }
+    },
+    "PROTHIONAMIDE": {
+     "n": 30,
+     "n_R": 6,
+     "n_S": 24,
+     "auc": 0.5416666666666667,
+     "auc_pr": 0.250720684544214,
+     "sens": 0.8333333333333334,
+     "spec": 0.5,
+     "threshold": 0.54,
+     "control": {
+      "restricted_to_susceptible": [
+       "ETHIONAMIDE"
+      ],
+      "n": 0,
+      "n_R": 0,
+      "n_S": 0,
+      "auc": NaN,
+      "auc_pr": NaN,
+      "sens": NaN,
+      "spec": NaN,
+      "threshold": NaN
+     }
+    },
+    "PARA-AMINOSALICYLIC_ACID": {
+     "n": 119,
+     "n_R": 13,
+     "n_S": 106,
+     "auc": 0.6872278664731495,
+     "auc_pr": 0.263141384848702,
+     "sens": 0.9230769230769231,
+     "spec": 0.4811320754716981,
+     "threshold": 0.14,
+     "control": {
+      "restricted_to_susceptible": [
+       "ISONIAZID",
+       "RIFAMPICIN"
+      ],
+      "n": 13,
+      "n_R": 2,
+      "n_S": 11,
+      "auc": 0.5681818181818181,
+      "auc_pr": 0.5833333333333334,
+      "sens": 0.5,
+      "spec": 1.0,
+      "threshold": 0.13
+     }
+    },
+    "CYCLOSERINE": {
+     "n": 58,
+     "n_R": 8,
+     "n_S": 50,
+     "auc": 0.68625,
+     "auc_pr": 0.35497149247149246,
+     "sens": 0.5,
+     "spec": 0.8200000000000001,
+     "threshold": 0.03,
+     "control": {
+      "restricted_to_susceptible": [
+       "ISONIAZID",
+       "RIFAMPICIN"
+      ],
+      "n": 9,
+      "n_R": 1,
+      "n_S": 8,
+      "auc": 0.25,
+      "auc_pr": 0.14285714285714285,
+      "sens": 1.0,
+      "spec": 0.125,
+      "threshold": 0.98
+     }
+    },
+    "AMOXICILLIN": {
+     "n": 18,
+     "n_R": 1,
+     "n_S": 17,
+     "auc": 0.23529411764705882,
+     "auc_pr": 0.07142857142857142,
+     "sens": 1.0,
+     "spec": 0.17647058823529416,
+     "threshold": 0.93,
+     "control": {
+      "restricted_to_susceptible": [
+       "ISONIAZID",
+       "RIFAMPICIN"
+      ],
+      "n": 0,
+      "n_R": 0,
+      "n_S": 0,
+      "auc": NaN,
+      "auc_pr": NaN,
+      "sens": NaN,
+      "spec": NaN,
+      "threshold": NaN
+     }
+    },
+    "RIFABUTIN": {
+     "n": 194,
+     "n_R": 90,
+     "n_S": 104,
+     "auc": 0.826602564102564,
+     "auc_pr": 0.8128522798803249,
+     "sens": 0.9222222222222223,
+     "spec": 0.5673076923076923,
+     "threshold": 0.12,
+     "control": {
+      "restricted_to_susceptible": [
+       "RIFAMPICIN"
+      ],
+      "n": 64,
+      "n_R": 0,
+      "n_S": 64,
+      "auc": NaN,
+      "auc_pr": NaN,
+      "sens": NaN,
+      "spec": NaN,
+      "threshold": NaN
+     }
+    }
+   },
+   "history": {
+    "train_loss": [
+     0.1182716691543936,
+     0.09288493539700961,
+     0.0829352366441455,
+     0.07911822228957821,
+     0.07531078750860758,
+     0.07318719755337891,
+     0.07191671456038619,
+     0.06958771925731744
+    ],
+    "val_auc": [
+     0.8277016301044339,
+     0.8613758190128423,
+     0.8755557760735034,
+     0.8834018327856515,
+     0.8932299117782624,
+     0.8889238257630585,
+     0.8956668258865342,
+     0.8999183701715565
+    ]
+   },
+   "val_ids_sha1": "14233c4ee3c5"
+  }
+ ],
+ "cv_auc_mean": 0.8999183701715565,
+ "cv_auc_std": 0.0,
+ "test_model_fold": 0,
+ "test_macro_auc": 0.824387989103564,
+ "per_drug": {
+  "ISONIAZID": {
+   "cv_auc_mean": 0.9764491633696011,
+   "cv_auc_std": 0.0,
+   "test": {
+    "n": 3457,
+    "n_R": 1958,
+    "n_S": 1499,
+    "auc": 0.9686633104398505,
+    "auc_pr": 0.9720024242287979,
+    "sens": 0.9397344228804902,
+    "spec": 0.9606404269513009,
+    "threshold": 0.03,
+    "control": {
+     "restricted_to_susceptible": [
+      "RIFAMPICIN"
+     ],
+     "n": 1652,
+     "n_R": 240,
+     "n_S": 1412,
+     "auc": 0.9124409820585457,
+     "auc_pr": 0.724872645565064,
+     "sens": 0.8208333333333333,
+     "spec": 0.9475920679886686,
+     "threshold": 0.27
+    }
+   }
+  },
+  "RIFAMPICIN": {
+   "cv_auc_mean": 0.9807532919909081,
+   "cv_auc_std": 0.0,
+   "test": {
+    "n": 3509,
+    "n_R": 1829,
+    "n_S": 1680,
+    "auc": 0.9690866723944909,
+    "auc_pr": 0.9585246754310695,
+    "sens": 0.950792782941498,
+    "spec": 0.9446428571428571,
+    "threshold": 0.08,
+    "control": {
+     "restricted_to_susceptible": [
+      "RIFABUTIN"
+     ],
+     "n": 56,
+     "n_R": 19,
+     "n_S": 37,
+     "auc": 0.8975817923186343,
+     "auc_pr": 0.8375431166799483,
+     "sens": 0.8947368421052632,
+     "spec": 0.9189189189189189,
+     "threshold": 0.04
+    }
+   }
+  },
+  "ETHAMBUTOL": {
+   "cv_auc_mean": 0.9498406696301378,
+   "cv_auc_std": 0.0,
+   "test": {
+    "n": 3097,
+    "n_R": 1158,
+    "n_S": 1939,
+    "auc": 0.900539423041808,
+    "auc_pr": 0.8061069164645337,
+    "sens": 0.92573402417962,
+    "spec": 0.7710159876224858,
+    "threshold": 0.12,
+    "control": {
+     "restricted_to_susceptible": [
+      "ISONIAZID",
+      "RIFAMPICIN"
+     ],
+     "n": 1175,
+     "n_R": 5,
+     "n_S": 1170,
+     "auc": 0.7903418803418804,
+     "auc_pr": 0.021465369748328404,
+     "sens": 0.8,
+     "spec": 0.7666666666666666,
+     "threshold": 0.91
+    }
+   }
+  },
+  "PYRAZINAMIDE": {
+   "cv_auc_mean": 0.9443902683219864,
+   "cv_auc_std": 0.0,
+   "test": {
+    "n": 2392,
+    "n_R": 727,
+    "n_S": 1665,
+    "auc": 0.8642398932632771,
+    "auc_pr": 0.6944585556188336,
+    "sens": 0.9339752407152683,
+    "spec": 0.6972972972972973,
+    "threshold": 0.25,
+    "control": {
+     "restricted_to_susceptible": [
+      "ISONIAZID",
+      "RIFAMPICIN"
+     ],
+     "n": 941,
+     "n_R": 20,
+     "n_S": 921,
+     "auc": 0.5572204125950054,
+     "auc_pr": 0.056811098765461476,
+     "sens": 0.3,
+     "spec": 0.9359391965255157,
+     "threshold": 0.76
+    }
+   }
+  },
+  "STREPTOMYCIN": {
+   "cv_auc_mean": 0.9186204690831556,
+   "cv_auc_std": 0.0,
+   "test": {
+    "n": 1966,
+    "n_R": 1059,
+    "n_S": 907,
+    "auc": 0.9045791155351359,
+    "auc_pr": 0.8738189922850641,
+    "sens": 0.9584513692162417,
+    "spec": 0.8202866593164277,
+    "threshold": 0.25,
+    "control": {
+     "restricted_to_susceptible": [
+      "KANAMYCIN",
+      "AMIKACIN"
+     ],
+     "n": 177,
+     "n_R": 80,
+     "n_S": 97,
+     "auc": 0.8987113402061856,
+     "auc_pr": 0.7661987827523138,
+     "sens": 0.9125,
+     "spec": 0.8865979381443299,
+     "threshold": 0.17
+    }
+   }
+  },
+  "KANAMYCIN": {
+   "cv_auc_mean": 0.9445553091894556,
+   "cv_auc_std": 0.0,
+   "test": {
+    "n": 930,
+    "n_R": 270,
+    "n_S": 660,
+    "auc": 0.9516582491582491,
+    "auc_pr": 0.9118976297935182,
+    "sens": 0.7888888888888889,
+    "spec": 0.9772727272727273,
+    "threshold": 0.14,
+    "control": {
+     "restricted_to_susceptible": [
+      "STREPTOMYCIN",
+      "AMIKACIN"
+     ],
+     "n": 99,
+     "n_R": 2,
+     "n_S": 97,
+     "auc": 0.9072164948453608,
+     "auc_pr": 0.1388888888888889,
+     "sens": 1.0,
+     "spec": 0.8969072164948454,
+     "threshold": 0.28
+    }
+   }
+  },
+  "AMIKACIN": {
+   "cv_auc_mean": 0.8842947006112397,
+   "cv_auc_std": 0.0,
+   "test": {
+    "n": 1221,
+    "n_R": 318,
+    "n_S": 903,
+    "auc": 0.9138441393816559,
+    "auc_pr": 0.8681929629607302,
+    "sens": 0.779874213836478,
+    "spec": 0.9789590254706534,
+    "threshold": 0.09,
+    "control": {
+     "restricted_to_susceptible": [
+      "STREPTOMYCIN",
+      "KANAMYCIN"
+     ],
+     "n": 97,
+     "n_R": 0,
+     "n_S": 97,
+     "auc": NaN,
+     "auc_pr": NaN,
+     "sens": NaN,
+     "spec": NaN,
+     "threshold": NaN
+    }
+   }
+  },
+  "CAPREOMYCIN": {
+   "cv_auc_mean": 0.8912472943722943,
+   "cv_auc_std": 0.0,
+   "test": {
+    "n": 1323,
+    "n_R": 298,
+    "n_S": 1025,
+    "auc": 0.8880831559993452,
+    "auc_pr": 0.7717261832936857,
+    "sens": 0.7449664429530202,
+    "spec": 0.9473170731707317,
+    "threshold": 0.16,
+    "control": {
+     "restricted_to_susceptible": [
+      "ISONIAZID",
+      "RIFAMPICIN"
+     ],
+     "n": 272,
+     "n_R": 3,
+     "n_S": 269,
+     "auc": 0.711276332094176,
+     "auc_pr": 0.12384996461429582,
+     "sens": 1.0,
+     "spec": 0.42750929368029744,
+     "threshold": 0.8200000000000001
+    }
+   }
+  },
+  "LEVOFLOXACIN": {
+   "cv_auc_mean": 0.7230769230769231,
+   "cv_auc_std": 0.0,
+   "test": {
+    "n": 129,
+    "n_R": 24,
+    "n_S": 105,
+    "auc": 0.8123015873015873,
+    "auc_pr": 0.4059076561412228,
+    "sens": 0.9583333333333334,
+    "spec": 0.5904761904761905,
+    "threshold": 0.26,
+    "control": {
+     "restricted_to_susceptible": [
+      "MOXIFLOXACIN",
+      "OFLOXACIN"
+     ],
+     "n": 92,
+     "n_R": 1,
+     "n_S": 91,
+     "auc": 0.978021978021978,
+     "auc_pr": 0.3333333333333333,
+     "sens": 1.0,
+     "spec": 0.978021978021978,
+     "threshold": 0.13
+    }
+   }
+  },
+  "MOXIFLOXACIN": {
+   "cv_auc_mean": 0.8693243243243243,
+   "cv_auc_std": 0.0,
+   "test": {
+    "n": 887,
+    "n_R": 205,
+    "n_S": 682,
+    "auc": 0.8071024962449037,
+    "auc_pr": 0.48170890165338937,
+    "sens": 0.8097560975609757,
+    "spec": 0.718475073313783,
+    "threshold": 0.25,
+    "control": {
+     "restricted_to_susceptible": [
+      "LEVOFLOXACIN",
+      "OFLOXACIN"
+     ],
+     "n": 92,
+     "n_R": 1,
+     "n_S": 91,
+     "auc": 1.0,
+     "auc_pr": 1.0,
+     "sens": 1.0,
+     "spec": 0.989010989010989,
+     "threshold": 0.03
+    }
+   }
+  },
+  "ETHIONAMIDE": {
+   "cv_auc_mean": 0.8165496579170951,
+   "cv_auc_std": 0.0,
+   "test": {
+    "n": 596,
+    "n_R": 214,
+    "n_S": 382,
+    "auc": 0.722708812448011,
+    "auc_pr": 0.5600874558791163,
+    "sens": 0.8317757009345794,
+    "spec": 0.531413612565445,
+    "threshold": 0.45,
+    "control": {
+     "restricted_to_susceptible": [
+      "PROTHIONAMIDE"
+     ],
+     "n": 2,
+     "n_R": 0,
+     "n_S": 2,
+     "auc": NaN,
+     "auc_pr": NaN,
+     "sens": NaN,
+     "spec": NaN,
+     "threshold": NaN
+    }
+   }
+  },
+  "OFLOXACIN": {
+   "cv_auc_mean": 0.8861538461538462,
+   "cv_auc_std": 0.0,
+   "test": {
+    "n": 1387,
+    "n_R": 389,
+    "n_S": 998,
+    "auc": 0.8048346049425328,
+    "auc_pr": 0.594342947508051,
+    "sens": 0.7095115681233933,
+    "spec": 0.7615230460921844,
+    "threshold": 0.35000000000000003,
+    "control": {
+     "restricted_to_susceptible": [
+      "LEVOFLOXACIN",
+      "MOXIFLOXACIN"
+     ],
+     "n": 95,
+     "n_R": 4,
+     "n_S": 91,
+     "auc": 0.6401098901098901,
+     "auc_pr": 0.30542887345212927,
+     "sens": 0.75,
+     "spec": 0.5604395604395604,
+     "threshold": 0.53
+    }
+   }
+  },
+  "PROTHIONAMIDE": {
+   "cv_auc_mean": 0.5416666666666667,
+   "cv_auc_std": 0.0,
+   "test": {
+    "n": 400,
+    "n_R": 140,
+    "n_S": 260,
+    "auc": 0.6164697802197803,
+    "auc_pr": 0.44933327404806417,
+    "sens": 0.4714285714285714,
+    "spec": 0.7423076923076923,
+    "threshold": 0.29,
+    "control": {
+     "restricted_to_susceptible": [
+      "ETHIONAMIDE"
+     ],
+     "n": 2,
+     "n_R": 0,
+     "n_S": 2,
+     "auc": NaN,
+     "auc_pr": NaN,
+     "sens": NaN,
+     "spec": NaN,
+     "threshold": NaN
+    }
+   }
+  },
+  "PARA-AMINOSALICYLIC_ACID": {
+   "cv_auc_mean": 0.6872278664731495,
+   "cv_auc_std": 0.0,
+   "test": {
+    "n": 307,
+    "n_R": 31,
+    "n_S": 276,
+    "auc": 0.6518232819074333,
+    "auc_pr": 0.13754298622864763,
+    "sens": 0.9354838709677419,
+    "spec": 0.39492753623188404,
+    "threshold": 0.03,
+    "control": {
+     "restricted_to_susceptible": [
+      "ISONIAZID",
+      "RIFAMPICIN"
+     ],
+     "n": 13,
+     "n_R": 0,
+     "n_S": 13,
+     "auc": NaN,
+     "auc_pr": NaN,
+     "sens": NaN,
+     "spec": NaN,
+     "threshold": NaN
+    }
+   }
+  },
+  "CYCLOSERINE": {
+   "cv_auc_mean": 0.68625,
+   "cv_auc_std": 0.0,
+   "test": {
+    "n": 240,
+    "n_R": 68,
+    "n_S": 172,
+    "auc": 0.7233242134062928,
+    "auc_pr": 0.4616444300101883,
+    "sens": 0.7794117647058824,
+    "spec": 0.563953488372093,
+    "threshold": 0.02,
+    "control": {
+     "restricted_to_susceptible": [
+      "ISONIAZID",
+      "RIFAMPICIN"
+     ],
+     "n": 12,
+     "n_R": 0,
+     "n_S": 12,
+     "auc": NaN,
+     "auc_pr": NaN,
+     "sens": NaN,
+     "spec": NaN,
+     "threshold": NaN
+    }
+   }
+  },
+  "AMOXICILLIN": {
+   "cv_auc_mean": 0.23529411764705882,
+   "cv_auc_std": 0.0,
+   "test": {
+    "n": 149,
+    "n_R": 10,
+    "n_S": 139,
+    "auc": 0.6273381294964029,
+    "auc_pr": 0.10020196384657987,
+    "sens": 0.9,
+    "spec": 0.38848920863309355,
+    "threshold": 0.04,
+    "control": {
+     "restricted_to_susceptible": [
+      "ISONIAZID",
+      "RIFAMPICIN"
+     ],
+     "n": 1,
+     "n_R": 0,
+     "n_S": 1,
+     "auc": NaN,
+     "auc_pr": NaN,
+     "sens": NaN,
+     "spec": NaN,
+     "threshold": NaN
+    }
+   }
+  },
+  "RIFABUTIN": {
+   "cv_auc_mean": 0.826602564102564,
+   "cv_auc_std": 0.0,
+   "test": {
+    "n": 124,
+    "n_R": 68,
+    "n_S": 56,
+    "auc": 0.8879989495798318,
+    "auc_pr": 0.909679213145038,
+    "sens": 0.9558823529411765,
+    "spec": 0.6607142857142857,
+    "threshold": 0.03,
+    "control": {
+     "restricted_to_susceptible": [
+      "RIFAMPICIN"
+     ],
+     "n": 38,
+     "n_R": 1,
+     "n_S": 37,
+     "auc": 1.0,
+     "auc_pr": 1.0,
+     "sens": 1.0,
+     "spec": 0.972972972972973,
+     "threshold": 0.01
+    }
+   }
+  }
+ },
+ "held_out": null,
+ "weights": "/scratch3/workspace/jacksonmicha_umass_edu-abr_synthesis/slim/outputs/model_weights_df/canary_drop_L2/MULTIDRUG/best.pt",
+ "seconds": 212.5,
+ "host": "gypsum-gpu020",
+ "slurm_job": "2009801"
+}

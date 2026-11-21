@@ -1,0 +1,94 @@
+{
+ "arch": "rescore",
+ "model": "lf",
+ "source_run": "v5_fixed_match_L2",
+ "tag": "MOXIFLOXACIN",
+ "checkpoint": "outputs/model_weights_lf/v5_fixed_match_L2/MOXIFLOXACIN/best.pt",
+ "drugs": [
+  "MOXIFLOXACIN"
+ ],
+ "fold": 3,
+ "trained_regime": "off",
+ "mask_adds_no_parameters": true,
+ "n_params": 656897,
+ "split_file": "outputs/results/splits/heldout_2/MULTIDRUG.csv",
+ "val_ids_sha1": "000b3650e5cf",
+ "confound_mask": {
+  "rule": "known resistance gene (Big-TB DRUG_TO_LOCI or WHO Table 21 tier 1+2) of another drug and not of this one",
+  "n_loci": 19,
+  "n_hidden": {
+   "MOXIFLOXACIN": 17
+  },
+  "kept_named": {
+   "MOXIFLOXACIN": [
+    "gyrA",
+    "gyrB"
+   ]
+  }
+ },
+ "val": {
+  "off": {
+   "macro_auc": 0.9161086309523812,
+   "per_drug": {
+    "MOXIFLOXACIN": {
+     "n": 419,
+     "n_R": 35,
+     "n_S": 384,
+     "auc": 0.9161086309523812,
+     "auc_pr": 0.5513709467683564,
+     "sens": 0.9142857142857143,
+     "spec": 0.7708333333333334,
+     "threshold": 0.61
+    }
+   }
+  },
+  "fixed": {
+   "macro_auc": 0.7152901785714287,
+   "per_drug": {
+    "MOXIFLOXACIN": {
+     "n": 419,
+     "n_R": 35,
+     "n_S": 384,
+     "auc": 0.7152901785714287,
+     "auc_pr": 0.41256431181499514,
+     "sens": 0.5142857142857142,
+     "spec": 0.9817708333333334,
+     "threshold": 0.08
+    }
+   }
+  }
+ },
+ "test": {
+  "off": {
+   "macro_auc": 0.88470066518847,
+   "per_drug": {
+    "MOXIFLOXACIN": {
+     "n": 887,
+     "n_R": 205,
+     "n_S": 682,
+     "auc": 0.88470066518847,
+     "auc_pr": 0.7593098121307535,
+     "sens": 0.8146341463414634,
+     "spec": 0.875366568914956,
+     "threshold": 0.22
+    }
+   }
+  },
+  "fixed": {
+   "macro_auc": 0.8446105428796223,
+   "per_drug": {
+    "MOXIFLOXACIN": {
+     "n": 887,
+     "n_R": 205,
+     "n_S": 682,
+     "auc": 0.8446105428796223,
+     "auc_pr": 0.5915823956734723,
+     "sens": 0.7951219512195122,
+     "spec": 0.9134897360703812,
+     "threshold": 0.8
+    }
+   }
+  }
+ },
+ "seconds": 2.3
+}

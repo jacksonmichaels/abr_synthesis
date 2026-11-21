@@ -1,0 +1,395 @@
+{
+ "arch": "locusfusion_v4",
+ "tag": "PYRAZINAMIDE",
+ "drugs": [
+  "PYRAZINAMIDE"
+ ],
+ "multidrug": false,
+ "n_params": 656897,
+ "n_isolates": 12904,
+ "loci": [
+  "eis",
+  "embA",
+  "embB",
+  "embC",
+  "ethA",
+  "ethR",
+  "fabG1",
+  "gid",
+  "gyrA",
+  "gyrB",
+  "inhA",
+  "katG",
+  "pncA",
+  "rpoB",
+  "rpoC",
+  "rpsL",
+  "rrl",
+  "rrs",
+  "tlyA"
+ ],
+ "mask_confounders": true,
+ "confound_mask": {
+  "rule": "known resistance gene (Big-TB DRUG_TO_LOCI or WHO Table 21 tier 1+2) of another drug and not of this one",
+  "n_loci": 19,
+  "n_hidden": {
+   "PYRAZINAMIDE": 18
+  },
+  "kept_named": {
+   "PYRAZINAMIDE": [
+    "pncA"
+   ]
+  },
+  "policy": {
+   "p": 0.5,
+   "seed": 0,
+   "train_mode": "stochastic",
+   "eval_mode": "off"
+  },
+  "mode": "forward",
+  "eval_regime": "off"
+ },
+ "token_width": 60,
+ "channels": [
+  "dna:A",
+  "dna:C",
+  "dna:T",
+  "dna:G",
+  "dna:-",
+  "dna:N",
+  "regulatory:A",
+  "regulatory:C",
+  "regulatory:T",
+  "regulatory:G",
+  "regulatory:-",
+  "regulatory:N",
+  "bio:molecular_weight",
+  "bio:isoelectric_point",
+  "bio:hydrophobicity",
+  "d_bio:molecular_weight",
+  "d_bio:isoelectric_point",
+  "d_bio:hydrophobicity",
+  "consequence:synonymous",
+  "consequence:missense",
+  "consequence:nonsense",
+  "consequence:other",
+  "phase:0",
+  "phase:1",
+  "phase:2",
+  "is_null",
+  "residue:A",
+  "residue:C",
+  "residue:D",
+  "residue:E",
+  "residue:F",
+  "residue:G",
+  "residue:H",
+  "residue:I",
+  "residue:K",
+  "residue:L",
+  "residue:M",
+  "residue:N",
+  "residue:P",
+  "residue:Q",
+  "residue:R",
+  "residue:S",
+  "residue:T",
+  "residue:V",
+  "residue:W",
+  "residue:Y",
+  "residue:*",
+  "residue:-",
+  "residue:X",
+  "site_proximity:ISONIAZID",
+  "site_proximity:RIFAMPICIN",
+  "site_proximity:ETHAMBUTOL",
+  "site_proximity:PYRAZINAMIDE",
+  "site_proximity:STREPTOMYCIN",
+  "site_proximity:KANAMYCIN",
+  "site_proximity:AMIKACIN",
+  "site_proximity:CAPREOMYCIN",
+  "site_proximity:LEVOFLOXACIN",
+  "site_proximity:MOXIFLOXACIN",
+  "site_proximity:ETHIONAMIDE"
+ ],
+ "distance": {
+  "drugs": [
+   "ISONIAZID",
+   "RIFAMPICIN",
+   "ETHAMBUTOL",
+   "PYRAZINAMIDE",
+   "STREPTOMYCIN",
+   "KANAMYCIN",
+   "AMIKACIN",
+   "CAPREOMYCIN",
+   "LEVOFLOXACIN",
+   "MOXIFLOXACIN",
+   "ETHIONAMIDE"
+  ],
+  "prox_mode": "per_drug",
+  "length_A": 10.0,
+  "missing": -1.0
+ },
+ "keep_residue": true,
+ "tokens": {
+  "loci": [
+   "eis",
+   "embA",
+   "embB",
+   "embC",
+   "ethA",
+   "ethR",
+   "fabG1",
+   "gid",
+   "gyrA",
+   "gyrB",
+   "inhA",
+   "katG",
+   "pncA",
+   "rpoB",
+   "rpoC",
+   "rpsL",
+   "rrl",
+   "rrs",
+   "tlyA"
+  ],
+  "regulatory": [
+   "inhA",
+   "katG",
+   "rpoB",
+   "rpoC",
+   "embC",
+   "embA",
+   "pncA",
+   "rpsL",
+   "rrs",
+   "gid",
+   "eis",
+   "tlyA",
+   "rrl",
+   "gyrB",
+   "gyrA",
+   "ethA",
+   "ethR"
+  ],
+  "drugs": [
+   "ISONIAZID",
+   "RIFAMPICIN",
+   "ETHAMBUTOL",
+   "PYRAZINAMIDE",
+   "STREPTOMYCIN",
+   "KANAMYCIN",
+   "AMIKACIN",
+   "CAPREOMYCIN",
+   "LEVOFLOXACIN",
+   "MOXIFLOXACIN",
+   "ETHIONAMIDE"
+  ],
+  "max_variants": 16,
+  "drop_synonymous": true,
+  "keep_residue": true,
+  "token_channels": 49,
+  "genotype_dir": "/project/pi_annagreen_umass_edu/saishradha/project_data_curation/genomic_data/aligned",
+  "regulatory_dir": "/scratch3/workspace/jacksonmicha_umass_edu-abr_synthesis/slim/modalities/regulatory/aligned_atg",
+  "phenotype_csv": "/project/pi_annagreen_umass_edu/saishradha/project_data_curation/phenotype_data/master_resistance_table.csv",
+  "n_isolates": 17942,
+  "built": "2026-11-17 17:53:59",
+  "seconds": 84.8
+ },
+ "capacity": {
+  "null_token": "projected",
+  "prox_mode": "per_drug",
+  "d_model": 128,
+  "nhead": 4,
+  "dropout": 0.1,
+  "enc_layers": 2,
+  "enc_dim_ff": 256,
+  "fusion_layers": 2,
+  "fusion_dim_ff": 256,
+  "pos_dims": 32,
+  "locus_encoder": "adapter",
+  "summary_norm": "keyed",
+  "hidden": 256,
+  "locus_emb": "token",
+  "genome_pos": "none"
+ },
+ "max_variants": 16,
+ "augmentation": null,
+ "drop_synonymous": true,
+ "protocol": {
+  "epochs": 8,
+  "patience": 4,
+  "min_epochs": 2,
+  "min_delta": 0.0001,
+  "batch_size": 128,
+  "monitor": "auc",
+  "lr": 0.00012340980408667956,
+  "weight_decay": 0.0,
+  "seed": 0
+ },
+ "split_file": "outputs/results/splits/heldout_2/MULTIDRUG.csv",
+ "cv_folds": [
+  {
+   "fold": 0,
+   "best_epoch": 5,
+   "macro_auc": 0.9464697637164599,
+   "per_drug": {
+    "PYRAZINAMIDE": {
+     "n": 2091,
+     "n_R": 275,
+     "n_S": 1816,
+     "auc": 0.9464697637164599,
+     "auc_pr": 0.7822501529468407,
+     "sens": 0.8763636363636363,
+     "spec": 0.961453744493392,
+     "threshold": 0.39
+    }
+   },
+   "history": {
+    "train_loss": [
+     0.106037615207765,
+     0.0811509089380715,
+     0.06978693320780922,
+     0.06603806732209165,
+     0.06237672753897529,
+     0.06217858613670014,
+     0.05984162098933852,
+     0.059487336229824966
+    ],
+    "train_consistency": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "aug_inserted": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "val_auc": [
+     0.9156367641169402,
+     0.9367841409691631,
+     0.9436503804565478,
+     0.9459501401682019,
+     0.9464697637164599,
+     0.9337034441329597,
+     0.9444943932719263,
+     0.9455917100520624
+    ]
+   },
+   "val_ids_sha1": "19e1a6341757",
+   "n": 2091,
+   "n_R": 275,
+   "n_S": 1816,
+   "auc": 0.9464697637164599,
+   "auc_pr": 0.7822501529468407,
+   "sens": 0.8763636363636363,
+   "spec": 0.961453744493392,
+   "threshold": 0.39,
+   "secondary_eval": {
+    "regime": "fixed",
+    "macro_auc": 0.9193201842210653,
+    "per_drug": {
+     "PYRAZINAMIDE": {
+      "n": 2091,
+      "n_R": 275,
+      "n_S": 1816,
+      "auc": 0.9193201842210653,
+      "auc_pr": 0.7120088575952432,
+      "sens": 0.8763636363636363,
+      "spec": 0.9564977973568282,
+      "threshold": 0.04
+     }
+    }
+   }
+  }
+ ],
+ "cv_auc_mean": 0.9464697637164599,
+ "cv_auc_std": 0.0,
+ "test_model_fold": 0,
+ "test_macro_auc": 0.8978784837106708,
+ "per_drug": {
+  "PYRAZINAMIDE": {
+   "cv_auc_mean": 0.9464697637164599,
+   "cv_auc_std": 0.0,
+   "test": {
+    "n": 2392,
+    "n_R": 727,
+    "n_S": 1665,
+    "auc": 0.8978784837106708,
+    "auc_pr": 0.7547445568652604,
+    "sens": 0.9119669876203577,
+    "spec": 0.815015015015015,
+    "threshold": 0.26
+   }
+  }
+ },
+ "weights": "/scratch3/workspace/jacksonmicha_umass_edu-abr_synthesis/slim/outputs/model_weights_lf/canary_lf_aug_L2/PYRAZINAMIDE/best.pt",
+ "seconds": 87.6,
+ "host": "gypsum-gpu003",
+ "slurm_job": "2035636",
+ "drug": "PYRAZINAMIDE",
+ "test": {
+  "n": 2392,
+  "n_R": 727,
+  "n_S": 1665,
+  "auc": 0.8978784837106708,
+  "auc_pr": 0.7547445568652604,
+  "sens": 0.9119669876203577,
+  "spec": 0.815015015015015,
+  "threshold": 0.26
+ },
+ "secondary_eval": {
+  "regime": "fixed",
+  "test_model_fold": 0,
+  "cv_folds": [
+   {
+    "fold": 0,
+    "regime": "fixed",
+    "macro_auc": 0.9193201842210653,
+    "per_drug": {
+     "PYRAZINAMIDE": {
+      "n": 2091,
+      "n_R": 275,
+      "n_S": 1816,
+      "auc": 0.9193201842210653,
+      "auc_pr": 0.7120088575952432,
+      "sens": 0.8763636363636363,
+      "spec": 0.9564977973568282,
+      "threshold": 0.04
+     }
+    }
+   }
+  ],
+  "per_drug": {
+   "PYRAZINAMIDE": {
+    "cv_auc_mean": 0.9193201842210653,
+    "cv_auc_std": 0.0,
+    "test": {
+     "n": 2392,
+     "n_R": 727,
+     "n_S": 1665,
+     "auc": 0.8773213378440339,
+     "auc_pr": 0.7184345242683134,
+     "sens": 0.9105914718019257,
+     "spec": 0.8168168168168168,
+     "threshold": 0.05
+    }
+   }
+  },
+  "cv_auc_mean": 0.9193201842210653,
+  "cv_auc_std": 0.0,
+  "test_macro_auc": 0.8773213378440339,
+  "predictions": "experiments/confound_augment/results/canary_lf_aug_L2/PYRAZINAMIDE_test_predictions_fixed.csv"
+ }
+}

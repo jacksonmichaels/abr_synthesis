@@ -1,0 +1,93 @@
+{
+ "arch": "rescore",
+ "model": "lf",
+ "source_run": "v5_fixed_match_L2",
+ "tag": "PYRAZINAMIDE",
+ "checkpoint": "outputs/model_weights_lf/v5_fixed_match_L2/PYRAZINAMIDE/best.pt",
+ "drugs": [
+  "PYRAZINAMIDE"
+ ],
+ "fold": 4,
+ "trained_regime": "off",
+ "mask_adds_no_parameters": true,
+ "n_params": 656897,
+ "split_file": "outputs/results/splits/heldout_2/MULTIDRUG.csv",
+ "val_ids_sha1": "57ea7823f559",
+ "confound_mask": {
+  "rule": "known resistance gene (Big-TB DRUG_TO_LOCI or WHO Table 21 tier 1+2) of another drug and not of this one",
+  "n_loci": 19,
+  "n_hidden": {
+   "PYRAZINAMIDE": 18
+  },
+  "kept_named": {
+   "PYRAZINAMIDE": [
+    "pncA"
+   ]
+  }
+ },
+ "val": {
+  "off": {
+   "macro_auc": 0.9705469729466496,
+   "per_drug": {
+    "PYRAZINAMIDE": {
+     "n": 2086,
+     "n_R": 265,
+     "n_S": 1821,
+     "auc": 0.9705469729466496,
+     "auc_pr": 0.8214352860567393,
+     "sens": 0.9320754716981132,
+     "spec": 0.9390444810543658,
+     "threshold": 0.31
+    }
+   }
+  },
+  "fixed": {
+   "macro_auc": 0.9299358635624215,
+   "per_drug": {
+    "PYRAZINAMIDE": {
+     "n": 2086,
+     "n_R": 265,
+     "n_S": 1821,
+     "auc": 0.9299358635624215,
+     "auc_pr": 0.7576100763070523,
+     "sens": 0.8905660377358491,
+     "spec": 0.9544206479956068,
+     "threshold": 0.19
+    }
+   }
+  }
+ },
+ "test": {
+  "off": {
+   "macro_auc": 0.9047172344283761,
+   "per_drug": {
+    "PYRAZINAMIDE": {
+     "n": 2392,
+     "n_R": 727,
+     "n_S": 1665,
+     "auc": 0.9047172344283761,
+     "auc_pr": 0.7495237974225762,
+     "sens": 0.8459422283356258,
+     "spec": 0.8846846846846846,
+     "threshold": 0.07
+    }
+   }
+  },
+  "fixed": {
+   "macro_auc": 0.8952881354531973,
+   "per_drug": {
+    "PYRAZINAMIDE": {
+     "n": 2392,
+     "n_R": 727,
+     "n_S": 1665,
+     "auc": 0.8952881354531973,
+     "auc_pr": 0.7232204275398156,
+     "sens": 0.8404401650618982,
+     "spec": 0.9039039039039038,
+     "threshold": 0.05
+    }
+   }
+  }
+ },
+ "seconds": 4.2
+}

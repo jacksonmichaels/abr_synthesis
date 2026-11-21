@@ -1,0 +1,94 @@
+{
+ "arch": "rescore",
+ "model": "lf",
+ "source_run": "v5_fixed_match_L2",
+ "tag": "RIFAMPICIN",
+ "checkpoint": "outputs/model_weights_lf/v5_fixed_match_L2/RIFAMPICIN/best.pt",
+ "drugs": [
+  "RIFAMPICIN"
+ ],
+ "fold": 3,
+ "trained_regime": "off",
+ "mask_adds_no_parameters": true,
+ "n_params": 656897,
+ "split_file": "outputs/results/splits/heldout_2/MULTIDRUG.csv",
+ "val_ids_sha1": "d921d87fab32",
+ "confound_mask": {
+  "rule": "known resistance gene (Big-TB DRUG_TO_LOCI or WHO Table 21 tier 1+2) of another drug and not of this one",
+  "n_loci": 19,
+  "n_hidden": {
+   "RIFAMPICIN": 17
+  },
+  "kept_named": {
+   "RIFAMPICIN": [
+    "rpoB",
+    "rpoC"
+   ]
+  }
+ },
+ "val": {
+  "off": {
+   "macro_auc": 0.985490249566962,
+   "per_drug": {
+    "RIFAMPICIN": {
+     "n": 2820,
+     "n_R": 606,
+     "n_S": 2214,
+     "auc": 0.985490249566962,
+     "auc_pr": 0.9745359056296446,
+     "sens": 0.9488448844884488,
+     "spec": 0.986449864498645,
+     "threshold": 0.62
+    }
+   }
+  },
+  "fixed": {
+   "macro_auc": 0.9786268599759704,
+   "per_drug": {
+    "RIFAMPICIN": {
+     "n": 2820,
+     "n_R": 606,
+     "n_S": 2214,
+     "auc": 0.9786268599759704,
+     "auc_pr": 0.9578058613850267,
+     "sens": 0.9422442244224423,
+     "spec": 0.9869015356820234,
+     "threshold": 0.05
+    }
+   }
+  }
+ },
+ "test": {
+  "off": {
+   "macro_auc": 0.969662383816293,
+   "per_drug": {
+    "RIFAMPICIN": {
+     "n": 3509,
+     "n_R": 1829,
+     "n_S": 1680,
+     "auc": 0.969662383816293,
+     "auc_pr": 0.9586955431290051,
+     "sens": 0.9562602515035539,
+     "spec": 0.9583333333333334,
+     "threshold": 0.02
+    }
+   }
+  },
+  "fixed": {
+   "macro_auc": 0.9646471204665572,
+   "per_drug": {
+    "RIFAMPICIN": {
+     "n": 3509,
+     "n_R": 1829,
+     "n_S": 1680,
+     "auc": 0.9646471204665572,
+     "auc_pr": 0.9512606052194668,
+     "sens": 0.9671951886276654,
+     "spec": 0.9428571428571428,
+     "threshold": 0.2
+    }
+   }
+  }
+ },
+ "seconds": 5.3
+}

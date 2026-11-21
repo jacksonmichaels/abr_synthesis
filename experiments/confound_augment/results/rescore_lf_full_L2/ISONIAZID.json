@@ -1,0 +1,95 @@
+{
+ "arch": "rescore",
+ "model": "lf",
+ "source_run": "v5_fixed_match_L2",
+ "tag": "ISONIAZID",
+ "checkpoint": "outputs/model_weights_lf/v5_fixed_match_L2/ISONIAZID/best.pt",
+ "drugs": [
+  "ISONIAZID"
+ ],
+ "fold": 4,
+ "trained_regime": "off",
+ "mask_adds_no_parameters": true,
+ "n_params": 656897,
+ "split_file": "outputs/results/splits/heldout_2/MULTIDRUG.csv",
+ "val_ids_sha1": "1e17a6e29bfa",
+ "confound_mask": {
+  "rule": "known resistance gene (Big-TB DRUG_TO_LOCI or WHO Table 21 tier 1+2) of another drug and not of this one",
+  "n_loci": 19,
+  "n_hidden": {
+   "ISONIAZID": 16
+  },
+  "kept_named": {
+   "ISONIAZID": [
+    "fabG1",
+    "inhA",
+    "katG"
+   ]
+  }
+ },
+ "val": {
+  "off": {
+   "macro_auc": 0.9793557674846189,
+   "per_drug": {
+    "ISONIAZID": {
+     "n": 2806,
+     "n_R": 789,
+     "n_S": 2017,
+     "auc": 0.9793557674846189,
+     "auc_pr": 0.9589033824367241,
+     "sens": 0.9340937896070975,
+     "spec": 0.9742191373326723,
+     "threshold": 0.07
+    }
+   }
+  },
+  "fixed": {
+   "macro_auc": 0.9647558490473558,
+   "per_drug": {
+    "ISONIAZID": {
+     "n": 2806,
+     "n_R": 789,
+     "n_S": 2017,
+     "auc": 0.9647558490473558,
+     "auc_pr": 0.9346714405840426,
+     "sens": 0.9239543726235742,
+     "spec": 0.9657907783837383,
+     "threshold": 0.03
+    }
+   }
+  }
+ },
+ "test": {
+  "off": {
+   "macro_auc": 0.9703716335234727,
+   "per_drug": {
+    "ISONIAZID": {
+     "n": 3457,
+     "n_R": 1958,
+     "n_S": 1499,
+     "auc": 0.9703716335234727,
+     "auc_pr": 0.9668007437104131,
+     "sens": 0.9519918283963228,
+     "spec": 0.9492995330220146,
+     "threshold": 0.02
+    }
+   }
+  },
+  "fixed": {
+   "macro_auc": 0.9677895580369889,
+   "per_drug": {
+    "ISONIAZID": {
+     "n": 3457,
+     "n_R": 1958,
+     "n_S": 1499,
+     "auc": 0.9677895580369889,
+     "auc_pr": 0.9653134212584225,
+     "sens": 0.9632277834525026,
+     "spec": 0.9406270847231488,
+     "threshold": 0.03
+    }
+   }
+  }
+ },
+ "seconds": 18.0
+}

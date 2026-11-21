@@ -1,32 +1,29 @@
 # Code and small, hand-made or public inputs only. Data, caches, weights,
-# results and logs live in the workspace (linked in, see README.md).
+# results and logs stay out of git (large inputs are linked in from the
+# workspace data/ folder, see README.md).
 
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
 .claude*
 
-# --- data, linked or built in the workspace ---------------------------------
-/data_snapshot
-/curated_fix
-/regulatory_msa
-/gene_msa
-/locus_sets
-/genomefusion_cache*
-/genomefusion_tokens
-/token_cache_v4
-/structures/alphafold/raw/
-/structures/ribosome/
-/Big-TB-benchmark
-
-# --- outputs -------------------------------------------------------------------
-/results
-/model_weights_*
-/logs
+# --- everything a run writes -------------------------------------------------
+/outputs/
 slurm-*.out
 
-# --- large reference downloads (genomefusion_refs/fetch_refs.sh re-fetches) ---
-/genomefusion_refs/essentiality/dejesus_supp/
-/genomefusion_refs/essentiality/supp.zip
-/genomefusion_refs/mycobrowser/releases.html
-/genomefusion_refs/mycobrowser/H37Rv_r2.txt
+# --- data linked in from the workspace --------------------------------------
+/models/genomefusion/cache_v3
+/models/genomefusion/tokens
+/modalities/regulatory/aligned_atg
+
+# --- large downloads (re-fetched by their scripts) --------------------------
+/modalities/structure/alphafold/raw/
+/modalities/structure/ribosome/
+/models/genomefusion/refs/essentiality/dejesus_supp/
+/models/genomefusion/refs/essentiality/supp.zip
+/models/genomefusion/refs/mycobrowser/releases.html
+/models/genomefusion/refs/mycobrowser/H37Rv_r2.txt
+
+# --- per-isolate predictions inside experiment folders (results stay out of git;
+#     the small JSON summaries beside them are kept) ---------------------------
+/experiments/*/results/**/*.csv

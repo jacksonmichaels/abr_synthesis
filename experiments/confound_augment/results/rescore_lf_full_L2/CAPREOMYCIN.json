@@ -1,0 +1,95 @@
+{
+ "arch": "rescore",
+ "model": "lf",
+ "source_run": "v5_fixed_match_L2",
+ "tag": "CAPREOMYCIN",
+ "checkpoint": "outputs/model_weights_lf/v5_fixed_match_L2/CAPREOMYCIN/best.pt",
+ "drugs": [
+  "CAPREOMYCIN"
+ ],
+ "fold": 4,
+ "trained_regime": "off",
+ "mask_adds_no_parameters": true,
+ "n_params": 656897,
+ "split_file": "outputs/results/splits/heldout_2/MULTIDRUG.csv",
+ "val_ids_sha1": "9d726c43a2b3",
+ "confound_mask": {
+  "rule": "known resistance gene (Big-TB DRUG_TO_LOCI or WHO Table 21 tier 1+2) of another drug and not of this one",
+  "n_loci": 19,
+  "n_hidden": {
+   "CAPREOMYCIN": 16
+  },
+  "kept_named": {
+   "CAPREOMYCIN": [
+    "rrl",
+    "rrs",
+    "tlyA"
+   ]
+  }
+ },
+ "val": {
+  "off": {
+   "macro_auc": 0.9153748006379585,
+   "per_drug": {
+    "CAPREOMYCIN": {
+     "n": 493,
+     "n_R": 75,
+     "n_S": 418,
+     "auc": 0.9153748006379585,
+     "auc_pr": 0.6794828709531532,
+     "sens": 0.92,
+     "spec": 0.7464114832535885,
+     "threshold": 0.74
+    }
+   }
+  },
+  "fixed": {
+   "macro_auc": 0.8045773524720894,
+   "per_drug": {
+    "CAPREOMYCIN": {
+     "n": 493,
+     "n_R": 75,
+     "n_S": 418,
+     "auc": 0.8045773524720894,
+     "auc_pr": 0.5937057949371052,
+     "sens": 0.6,
+     "spec": 0.9688995215311005,
+     "threshold": 0.16
+    }
+   }
+  }
+ },
+ "test": {
+  "off": {
+   "macro_auc": 0.8990604026845637,
+   "per_drug": {
+    "CAPREOMYCIN": {
+     "n": 1323,
+     "n_R": 298,
+     "n_S": 1025,
+     "auc": 0.8990604026845637,
+     "auc_pr": 0.7803601135461187,
+     "sens": 0.7651006711409396,
+     "spec": 0.9453658536585365,
+     "threshold": 0.38
+    }
+   }
+  },
+  "fixed": {
+   "macro_auc": 0.8916582091995416,
+   "per_drug": {
+    "CAPREOMYCIN": {
+     "n": 1323,
+     "n_R": 298,
+     "n_S": 1025,
+     "auc": 0.8916582091995416,
+     "auc_pr": 0.7378474637677184,
+     "sens": 0.7516778523489933,
+     "spec": 0.9502439024390243,
+     "threshold": 0.4
+    }
+   }
+  }
+ },
+ "seconds": 2.6
+}

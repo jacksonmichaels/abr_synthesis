@@ -1,0 +1,94 @@
+{
+ "arch": "rescore",
+ "model": "lf",
+ "source_run": "v5_fixed_match_L2",
+ "tag": "KANAMYCIN",
+ "checkpoint": "outputs/model_weights_lf/v5_fixed_match_L2/KANAMYCIN/best.pt",
+ "drugs": [
+  "KANAMYCIN"
+ ],
+ "fold": 0,
+ "trained_regime": "off",
+ "mask_adds_no_parameters": true,
+ "n_params": 656897,
+ "split_file": "outputs/results/splits/heldout_2/MULTIDRUG.csv",
+ "val_ids_sha1": "f7bc88f0927c",
+ "confound_mask": {
+  "rule": "known resistance gene (Big-TB DRUG_TO_LOCI or WHO Table 21 tier 1+2) of another drug and not of this one",
+  "n_loci": 19,
+  "n_hidden": {
+   "KANAMYCIN": 17
+  },
+  "kept_named": {
+   "KANAMYCIN": [
+    "eis",
+    "rrs"
+   ]
+  }
+ },
+ "val": {
+  "off": {
+   "macro_auc": 0.960840108401084,
+   "per_drug": {
+    "KANAMYCIN": {
+     "n": 541,
+     "n_R": 90,
+     "n_S": 451,
+     "auc": 0.960840108401084,
+     "auc_pr": 0.8839943000181344,
+     "sens": 0.8444444444444444,
+     "spec": 0.9556541019955654,
+     "threshold": 0.54
+    }
+   }
+  },
+  "fixed": {
+   "macro_auc": 0.9034244887903425,
+   "per_drug": {
+    "KANAMYCIN": {
+     "n": 541,
+     "n_R": 90,
+     "n_S": 451,
+     "auc": 0.9034244887903425,
+     "auc_pr": 0.8187062350984186,
+     "sens": 0.8111111111111111,
+     "spec": 0.9445676274944568,
+     "threshold": 0.5700000000000001
+    }
+   }
+  }
+ },
+ "test": {
+  "off": {
+   "macro_auc": 0.9620566778900113,
+   "per_drug": {
+    "KANAMYCIN": {
+     "n": 930,
+     "n_R": 270,
+     "n_S": 660,
+     "auc": 0.9620566778900113,
+     "auc_pr": 0.914961381885341,
+     "sens": 0.8629629629629629,
+     "spec": 0.9606060606060606,
+     "threshold": 0.43
+    }
+   }
+  },
+  "fixed": {
+   "macro_auc": 0.9419276094276094,
+   "per_drug": {
+    "KANAMYCIN": {
+     "n": 930,
+     "n_R": 270,
+     "n_S": 660,
+     "auc": 0.9419276094276094,
+     "auc_pr": 0.9027031264721,
+     "sens": 0.8925925925925926,
+     "spec": 0.9621212121212122,
+     "threshold": 0.41000000000000003
+    }
+   }
+  }
+ },
+ "seconds": 2.5
+}

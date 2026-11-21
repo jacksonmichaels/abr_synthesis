@@ -1,0 +1,95 @@
+{
+ "arch": "rescore",
+ "model": "lf",
+ "source_run": "v5_fixed_match_L2",
+ "tag": "STREPTOMYCIN",
+ "checkpoint": "outputs/model_weights_lf/v5_fixed_match_L2/STREPTOMYCIN/best.pt",
+ "drugs": [
+  "STREPTOMYCIN"
+ ],
+ "fold": 3,
+ "trained_regime": "off",
+ "mask_adds_no_parameters": true,
+ "n_params": 656897,
+ "split_file": "outputs/results/splits/heldout_2/MULTIDRUG.csv",
+ "val_ids_sha1": "0261fdd408fe",
+ "confound_mask": {
+  "rule": "known resistance gene (Big-TB DRUG_TO_LOCI or WHO Table 21 tier 1+2) of another drug and not of this one",
+  "n_loci": 19,
+  "n_hidden": {
+   "STREPTOMYCIN": 16
+  },
+  "kept_named": {
+   "STREPTOMYCIN": [
+    "gid",
+    "rpsL",
+    "rrs"
+   ]
+  }
+ },
+ "val": {
+  "off": {
+   "macro_auc": 0.9412236450653213,
+   "per_drug": {
+    "STREPTOMYCIN": {
+     "n": 1129,
+     "n_R": 270,
+     "n_S": 859,
+     "auc": 0.9412236450653213,
+     "auc_pr": 0.8403516085868223,
+     "sens": 0.8925925925925926,
+     "spec": 0.8719441210710128,
+     "threshold": 0.28
+    }
+   }
+  },
+  "fixed": {
+   "macro_auc": 0.9261458198594403,
+   "per_drug": {
+    "STREPTOMYCIN": {
+     "n": 1129,
+     "n_R": 270,
+     "n_S": 859,
+     "auc": 0.9261458198594403,
+     "auc_pr": 0.8127837651213977,
+     "sens": 0.937037037037037,
+     "spec": 0.8055878928987195,
+     "threshold": 0.8
+    }
+   }
+  }
+ },
+ "test": {
+  "off": {
+   "macro_auc": 0.9453791879964145,
+   "per_drug": {
+    "STREPTOMYCIN": {
+     "n": 1966,
+     "n_R": 1059,
+     "n_S": 907,
+     "auc": 0.9453791879964145,
+     "auc_pr": 0.9355837294457521,
+     "sens": 0.9603399433427762,
+     "spec": 0.8853362734288864,
+     "threshold": 0.05
+    }
+   }
+  },
+  "fixed": {
+   "macro_auc": 0.944913291126721,
+   "per_drug": {
+    "STREPTOMYCIN": {
+     "n": 1966,
+     "n_R": 1059,
+     "n_S": 907,
+     "auc": 0.944913291126721,
+     "auc_pr": 0.9290253343566228,
+     "sens": 0.9612842304060434,
+     "spec": 0.8809261300992283,
+     "threshold": 0.04
+    }
+   }
+  }
+ },
+ "seconds": 3.4
+}

@@ -527,3 +527,20 @@ run but never beats RIF's vector. Open ends found while building it:
   is nearest but not a classmate.
 - The notebook's prose lives in `readout_text.json` and needs a hand edit when
   `dg_rotate_L2` / `dg_rotate3_L2` land (tables and figures update themselves).
+
+### EMB's missing embB promoter window — found 2026-11-30, parked
+
+`data/regulatory_msa/aligned_atg/` has embA, embC, embR, fabG1 and **no embB**,
+while EMB's promoter list names an embB window. The tokenizer skips it with no
+warning, so every EMB run (LF, stacked CNN) reads only the embC and embA
+windows. A `fabG1` window exists that no drug reads. Not fixed: building embB
+would invalidate the token cache and every EMB checkpoint, and the paper's
+frozen L2 scores already use the current geometry. Decide before any rebuild
+whether EMB's regulatory input is meant to include its own promoter.
+
+### A strictly protein-free DNA-only ablation arm — parked 2026-11-30
+
+`--drop-modality protein,biophysical,distance,regulatory` leaves base + is_null,
+but synonymous variants are dropped by the tokenizer using translation, so the
+arm is not strictly DNA-only. A strict version needs a tokenizer option to keep
+synonymous tokens and its own cache. Parked unless a reviewer asks.

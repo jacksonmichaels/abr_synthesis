@@ -249,6 +249,93 @@ def test_locusfusion_data_keeps_only_the_chosen_loci():
     assert torch.equal(d.t["feat"], torch.as_tensor(ts.feat[:, keep]))
 
 
+# ---- the catalogue is a parameter: extra drugs and the scrambled control --------
+#: what `experiments/confound_mask/README.md` records as kept of the 19, which is
+#: what the finished runs were trained with. The override must not move these.
+KEPT_19 = {"ISONIAZID": ["fabG1", "inhA", "katG"], "RIFAMPICIN": ["rpoB", "rpoC"],
+           "ETHAMBUTOL": ["embA", "embB", "embC"], "PYRAZINAMIDE": ["pncA"],
+           "STREPTOMYCIN": ["gid", "rpsL", "rrs"], "KANAMYCIN": ["eis", "rrs"],
+           "AMIKACIN": ["eis", "rrs"], "CAPREOMYCIN": ["rrl", "rrs", "tlyA"],
+           "LEVOFLOXACIN": ["gyrA", "gyrB"], "MOXIFLOXACIN": ["gyrA", "gyrB"],
+           "ETHIONAMIDE": ["ethA", "ethR", "fabG1", "inhA"]}
+
+
+def _kept(drug, own=None):
+    M = cf.hidden_matrix([drug], LOCI_19, own=own)
+    return sorted(g for g, m in zip(LOCI_19, M[0]) if not m)
+
+
+def test_the_default_catalogue_still_keeps_what_the_finished_runs_kept():
+    for drug, kept in KEPT_19.items():
+        assert _kept(drug) == sorted(kept), drug
+
+
+def test_an_override_for_one_drug_leaves_every_other_drug_untouched():
+    own = {"OFLOXACIN": ["gyrA", "gyrB"]}
+    for drug, kept in KEPT_19.items():
+        assert _kept(drug, own) == sorted(kept), drug
+
+
+def test_a_drug_outside_the_catalogues_is_refused_until_its_genes_are_named():
+    try:
+        cf.known_genes("OFLOXACIN")
+    except ValueError as e:
+        assert "OFLOXACIN" in str(e)
+    else:
+        raise AssertionError("an uncatalogued drug should raise without `own`")
+    assert cf.known_genes("OFLOXACIN", {"OFLOXACIN": ["gyrA", "gyrB"]}) == {"gyrA", "gyrB"}
+
+
+def test_an_extra_drug_keeps_its_own_genes_and_loses_the_others():
+    own = {"OFLOXACIN": ["gyrA", "gyrB"]}
+    assert _kept("OFLOXACIN", own) == ["gyrA", "gyrB"]
+    bad = cf.confound_genes("OFLOXACIN", own)
+    assert "katG" in bad and "rpoB" in bad
+    assert not bad & {"gyrA", "gyrB"}
+
+
+def test_a_drug_with_no_target_in_the_19_is_refused_there():
+    # PAS, cycloserine and amoxicillin have no locus among the 19, so the mask
+    # would hide every one of them. Only the genome leaves them an input.
+    own = {"CYCLOSERINE": []}
+    try:
+        cf.hidden_matrix(["CYCLOSERINE"], LOCI_19, own=own)
+    except ValueError as e:
+        assert "every locus" in str(e)
+    else:
+        raise AssertionError("an all-hidden row should be refused")
+
+
+def test_a_scramble_hands_every_drug_another_drugs_genes():
+    drugs = list(KEPT_19)
+    sc = cf.scrambled_own(drugs, seed=0)
+    for d in drugs:
+        assert sc[d] != cf.known_genes(d), d
+    # the same gene sets, permuted: nothing is invented and nothing is lost
+    assert sorted(map(sorted, sc.values())) == \
+        sorted(map(sorted, (cf.known_genes(d) for d in drugs)))
+
+
+def test_a_scramble_is_reproducible_from_its_seed():
+    drugs = list(KEPT_19)
+    assert cf.scrambled_own(drugs, seed=3) == cf.scrambled_own(drugs, seed=3)
+
+
+def test_a_scramble_still_leaves_every_drug_something_to_read():
+    drugs = list(KEPT_19)
+    M = cf.hidden_matrix(drugs, LOCI_19, own=cf.scrambled_own(drugs, seed=0))
+    assert not M.all(1).any()
+
+
+def test_describe_records_the_override_so_a_control_run_is_identifiable():
+    drugs = list(KEPT_19)
+    sc = cf.scrambled_own(drugs, seed=0)
+    M = cf.hidden_matrix(drugs, LOCI_19, own=sc)
+    assert "own_override" not in cf.describe(drugs, LOCI_19, M)
+    got = cf.describe(drugs, LOCI_19, M, own=sc)["own_override"]
+    assert got["ISONIAZID"] == sorted(sc["ISONIAZID"])
+
+
 def _run_standalone():
     fails = 0
     for name, fn in sorted(globals().items()):

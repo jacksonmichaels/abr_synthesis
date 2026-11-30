@@ -147,3 +147,30 @@ All under `pi_annagreen_umass_edu`, partition `gpu`, `--nice=2000`.
 
 If a canary fails its dependents stay pending (`DependencyNeverSatisfied`) and
 must be cancelled by id and resubmitted after the fix.
+
+## Submitted 2026-11-22: TEST from every fold (`foldtest`)
+
+TEST was scored by one model per run (the best CV fold), and the whole-genome
+GenomeFusion runs lost TEST AUC under the mask (macro −0.053) while CV and
+DrugFusion A6 gained. One model per drug cannot separate a bad draw from an
+effect of the mask, and only the best fold's weights were saved. So the four
+whole-genome runs are retrained with `--test-every-fold` (new flag on both
+genome runners: `cv_folds[k].test`, `<tag>_test_predictions_fold<k>.csv`,
+`fold<k>.pt`), same commands and seed, into `*_ft_L2`. The question:
+masked − unmasked TEST AUC paired on (drug, fold), exact Wilcoxon over 50 cells,
+LEVO excluded, for GF ×11 and for DF A6, and the difference between the two.
+
+| jobs | stage | depends on (afterok) |
+|---|---|---|
+| 2093484, 2093485 | `ft-canary` (GF PZA masked, DF A6 masked; folds 0 1, 8 epochs) | |
+| 2093486-2093507 | `gf_genome_ft_L2` / `gf_genome_mask_ft_L2` (alternating) | both canaries |
+| 2093508, 2093509 | `dfg_genome_A6_ft_L2`, `dfg_genome_mask_A6_ft_L2` | both canaries |
+
+~256 GPU-h, as the original genome stage.
+
+**Re-canaried 2026-11-22** after `genomefusion.data.Labels` was flipped to the repo's
+R=0/S=1 (see `AGENTS.md`). The first canaries (2093484-85) passed but ran pre-flip code,
+so the 24 jobs were held, repointed to fresh canaries **2096836-2096837** and released.
+These runs therefore write `label_convention: R=0/S=1`, unlike the four `gf*_L2` runs
+above, whose CSVs are the complement on both `y` and `P_S`. AUC is unaffected either way;
+anything else read off a GF CSV must go through `data.to_repo_convention`.

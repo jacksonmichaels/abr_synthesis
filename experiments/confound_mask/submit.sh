@@ -13,6 +13,11 @@
 #   genome   GenomeFusion specialists, whole genome, unmasked and masked  (22 jobs)
 #            + DrugFusion A6 on the GenomeFusion tower, whole genome,
 #              unmasked and masked                                         (2 jobs)
+#   ft-canary  the two genome runners with --test-every-fold, masked, folds 0 1,
+#            8 epochs                                                      (2 jobs)
+#   foldtest the `genome` stage again with --test-every-fold, into *_ft_L2:
+#            TEST scored by every fold's model, so the mask's TEST effect
+#            pairs on (drug, fold) like CV does                            (24 jobs)
 #
 # Every specialist trains on the split's MULTIDRUG.csv, as v5_fixed_match_L2
 # does, so its folds are the folds DrugFusion uses.
@@ -119,8 +124,29 @@ genome)
   dfg 48G 48:00:00 "cm_dgenA6m_L${L}" "dfg_genome_mask_A6_L${L}" --arm A6 --fusion-layers 0 \
     --locus-set genome --max-hours 44 --mask-confounders
   ;;
+ft-canary)
+  gf  32G 02:00:00 "cm_ftcan_gf_L${L}"  "canary_gf_genome_mask_ft_L${L}" PYRAZINAMIDE \
+    --locus-set genome --mask-confounders --test-every-fold --folds 0 1 \
+    --epochs 8 --min-epochs 2 --patience 4
+  dfg 48G 03:00:00 "cm_ftcan_dfg_L${L}" "canary_dfg_genome_mask_A6_ft_L${L}" --arm A6 \
+    --fusion-layers 0 --locus-set genome --mask-confounders --test-every-fold --folds 0 1 \
+    --epochs 8 --min-epochs 2 --patience 4
+  ;;
+foldtest)
+  # Same commands as `genome`, same seed, plus --test-every-fold.
+  for d in $DRUGS; do
+    gf 48G 48:00:00 "cm_ft_${d:0:3}_L${L}"  "gf_genome_ft_L${L}"      "$d" --locus-set genome \
+      --max-hours 44 --test-every-fold
+    gf 48G 48:00:00 "cm_ftm_${d:0:3}_L${L}" "gf_genome_mask_ft_L${L}" "$d" --locus-set genome \
+      --max-hours 44 --mask-confounders --test-every-fold
+  done
+  dfg 48G 48:00:00 "cm_ftA6_L${L}"  "dfg_genome_A6_ft_L${L}"      --arm A6 --fusion-layers 0 \
+    --locus-set genome --max-hours 44 --test-every-fold
+  dfg 48G 48:00:00 "cm_ftA6m_L${L}" "dfg_genome_mask_A6_ft_L${L}" --arm A6 --fusion-layers 0 \
+    --locus-set genome --max-hours 44 --mask-confounders --test-every-fold
+  ;;
 *)
-  sed -n '2,24p' "$0" >&2
+  sed -n '2,29p' "$0" >&2
   exit 2
   ;;
 esac

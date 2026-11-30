@@ -283,6 +283,51 @@ def budget_batches(n_active, rows, batch_size, locus_budget=None):
     return out
 
 
+#: stamped into every run JSON so a file says which convention it was written
+#: under: GenomeFusion encoded R=1 / S=0 before 2026-11-22, and a file without
+#: this key predates the change and is the complement of one with it
+LABEL_CONVENTION = "R=0/S=1"
+#: what GenomeFusion wrote before 2026-11-22
+LEGACY_LABEL_CONVENTION = "R=1/S=0"
+
+
+def predictions_convention(pred_csv):
+    """Which label convention a GenomeFusion prediction CSV was written under.
+
+    The run JSON beside it carries `label_convention` since 2026-11-22. A file
+    without that key predates the change, so its `y` and its `P_S` are both the
+    complement of what they are called.
+    """
+    from pathlib import Path as _P
+    f = _P(pred_csv)
+    stem = f.name[:-len("_test_predictions.csv")] if \
+        f.name.endswith("_test_predictions.csv") else f.stem
+    try:
+        return json.loads((f.parent / f"{stem}.json").read_text()).get(
+            "label_convention", LEGACY_LABEL_CONVENTION)
+    except (OSError, json.JSONDecodeError):
+        return LEGACY_LABEL_CONVENTION
+
+
+def to_repo_convention(df, drugs, convention):
+    """A prediction frame on the repo's R=0 / S=1, flipping a legacy one.
+
+    Both columns move together: `y` 0<->1 (-1 stays missing) and `P_S` to
+    1 - `P_S`, which is what makes AUC identical either way and every
+    threshold-based metric differ.
+    """
+    if convention == LABEL_CONVENTION:
+        return df
+    df = df.copy()
+    for d in drugs:
+        if f"y_{d}" in df.columns:
+            y = df[f"y_{d}"].to_numpy()
+            df[f"y_{d}"] = np.where(y < 0, -1, 1 - y)
+        if f"P_S_{d}" in df.columns:
+            df[f"P_S_{d}"] = 1.0 - df[f"P_S_{d}"].to_numpy(float)
+    return df
+
+
 class Labels:
     def __init__(self, store, drugs, pheno_csv):
         df = pd.read_csv(pheno_csv, dtype={"New_ID": str}, low_memory=False)
@@ -293,9 +338,14 @@ class Labels:
                 raise KeyError(f"{d} not a column of {pheno_csv}")
             col = df[d].reindex(store.ids)
             v = col.astype("string").str.strip().str.upper()
+            # the repo convention (modalities.sequences.numeric_labels, which
+            # matches BIG-TB): R=0, S=1, -1 missing, so a sigmoid is P(susceptible)
+            # and the shared `_metrics` reads it correctly. GenomeFusion encoded
+            # R=1 until 2026-11-22; prediction CSVs written before that are the
+            # complement of these, on both `y` and `P_S` (see LABEL_CONVENTION).
             # a missing label is NA, not False, so fill before indexing
-            Y[(v == "R").fillna(False).to_numpy(dtype=bool), j] = 1
-            Y[(v == "S").fillna(False).to_numpy(dtype=bool), j] = 0
+            Y[(v == "R").fillna(False).to_numpy(dtype=bool), j] = 0
+            Y[(v == "S").fillna(False).to_numpy(dtype=bool), j] = 1
         self.Y = Y
         self.drugs = list(drugs)
 

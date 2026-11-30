@@ -57,8 +57,8 @@ from common.training.core import EarlyStopper, masked_weighted_bce
 from common.training.multidrug import _alpha_matrix
 from common.training.multimodal import LR, _metrics, build_optimizer
 
-from models.genomefusion.data import (BatchBuilder, Labels, TokenStore, budget_batches,
-                               length_grouped_batches, split_rows)
+from models.genomefusion.data import (LABEL_CONVENTION, BatchBuilder, Labels, TokenStore,
+                                      budget_batches, length_grouped_batches, split_rows)
 from models.genomefusion.layout import channel_names
 from models.genomefusion.partition import CACHE, PROMOTER_FLANK, load_or_build
 from models.genomefusion.network import GF_DEFAULTS, GenomeFusionNet
@@ -121,6 +121,11 @@ def parse_args(argv=None):
     ap.add_argument("--weight-decay", type=float, default=0.0)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--folds", type=int, nargs="+", default=None)
+    ap.add_argument("--test-every-fold", action="store_true",
+                    help="also score TEST with every fold's model (not only the best "
+                         "fold's): writes cv_folds[k].test, <drug>_test_predictions_fold<k>.csv "
+                         "and <weights-dir>/<run>/<drug>/fold<k>.pt, so TEST can be paired "
+                         "on (drug, fold) across runs")
     ap.add_argument("--max-hours", type=float, default=None,
                     help="wall-clock budget. Training stops cleanly at the end of the current "
                          "epoch once it is spent and the run is written with the folds it "
@@ -180,7 +185,7 @@ def named_subset(partition, which, drug):
     return np.asarray(sorted(keep), np.int64)
 
 
-def confound_loci(partition, drug):
+def confound_loci(partition, drug, own=None):
     """Partition indices hidden from `drug` by the confound mask.
 
     A locus is hidden when its gene is a known resistance gene of another drug,
@@ -188,14 +193,19 @@ def confound_loci(partition, drug):
     of those things for `drug` itself (so the fabG1-inhA promoter stays for
     isoniazid and ethionamide and goes for everything else). Intergenic loci
     match through `regulates` only; they have no gene of their own.
+
+    `own` overrides the catalogue (`modalities.confound.known_genes`): it names
+    the resistance genes of a drug the catalogues do not list, as the
+    never-trained drugs of `experiments/drug_generalisation/` are not in
+    Table 21, or replaces them for the scrambled control.
     """
     from modalities.confound import confound_genes, known_genes
-    bad, own = confound_genes(drug), known_genes(drug)
+    bad, mine = confound_genes(drug, own), known_genes(drug, own)
     out = []
     for i, L in enumerate(partition.loci):
         names = ({L.gene, L.name} - {""}) if L.kind != "intergenic" else set()
         names |= set(L.regulates)
-        if names & bad and not names & own:
+        if names & bad and not names & mine:
             out.append(i)
     return np.asarray(out, np.int64)
 
@@ -374,6 +384,21 @@ def main(argv=None):
                    "\n".join(sorted(store.ids[i] for i in va)).encode()).hexdigest()[:12]}
         rec.update(per[tag])
         rec["stopped_early"] = cut
+        if args.test_every_fold:
+            fl = predict(model, bb, test, args.eval_batch_size, len(args.drugs),
+                         args.locus_budget)
+            rec["test"] = per_drug(Y[test], fl, args.drugs)[0][tag]
+            fp = pd.DataFrame({"New_ID": [store.ids[i] for i in test]})
+            for j, d in enumerate(args.drugs):
+                fp[f"P_S_{d}"] = 1.0 / (1.0 + np.exp(-fl[:, j]))
+                fp[f"y_{d}"] = Y[test, j]
+            fp.to_csv(out_dir / f"{tag}_test_predictions_fold{fold}.csv", index=False)
+            if args.weights_dir:
+                fw = Path(args.weights_dir) / out_dir.name / tag / f"fold{fold}.pt"
+                fw.parent.mkdir(parents=True, exist_ok=True)
+                torch.save({"config": model.config, "state_dict": model.state_dict(),
+                            "fold": fold, "loci": loci.tolist(), "args": vars(args)}, fw)
+            print(f"[gf] {tag} fold {fold}: TEST AUC {rec['test']['auc']:.4f}", flush=True)
         fold_recs.append(rec)
         print(f"[gf] {tag} fold {fold}: val AUC {macro:.4f} (best epoch {best_epoch})", flush=True)
         if macro == macro and macro > best[0]:
@@ -425,6 +450,7 @@ def main(argv=None):
                      "monitor": "auc",
                      "lr": LR if args.lr is None else args.lr,
                      "weight_decay": args.weight_decay, "seed": args.seed},
+        "label_convention": LABEL_CONVENTION,
         "split_file": split_file, "cv_folds": fold_recs,
         "folds_requested": run_folds, "folds_skipped": skipped,
         "complete": not skipped and not any(f.get("stopped_early") for f in fold_recs),

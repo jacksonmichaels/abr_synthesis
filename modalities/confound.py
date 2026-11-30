@@ -70,35 +70,91 @@ def _who_genes(abbrev):
     return {g for g, _ in who.genes_for_drug(abbrev)}
 
 
-def known_genes(drug):
-    """Drug d's own resistance genes: DRUG_TO_LOCI plus WHO tier 1 + 2."""
+def known_genes(drug, own=None):
+    """Drug d's own resistance genes: DRUG_TO_LOCI plus WHO tier 1 + 2.
+
+    `own` overrides the catalogue for the drugs it names, as {DRUG: [gene, ...]}.
+    Two uses, both of which the default (`own=None`) leaves untouched:
+
+      a drug the catalogues do not list at all -- the never-trained drugs of
+      `experiments/drug_generalisation/` are in `models.drugfusion.extra_drugs.
+      EXTRA_DRUG_TO_LOCI`, not in Table 21, so without an override they raise;
+
+      the scrambled-catalogue control (`scrambled_own`), which REPLACES a drug's
+      genes with another drug's to break the drug->locus pairing while leaving
+      the amount of masking alone.
+    """
     drug = drug.upper()
+    if own is not None and drug in own:
+        return set(own[drug])
     if drug not in DRUG_NAME_TO_WHO:
-        raise ValueError(f"no catalogue entry for {drug!r}")
+        raise ValueError(f"no catalogue entry for {drug!r}; pass `own=` to name "
+                         "its resistance genes (see EXTRA_DRUG_TO_LOCI)")
     return set(tb.DRUG_TO_LOCI.get(drug, [])) | _who_genes(DRUG_NAME_TO_WHO[drug])
 
 
-def confound_genes(drug):
-    """Genes hidden from `drug`: known for another drug, not known for this one."""
-    drug = drug.upper()
-    own = known_genes(drug)
-    other = set()
+def catalogue_genes(own=None):
+    """Every gene that is SOME drug's known resistance gene.
+
+    The modelled drugs, every further Table-21 drug, and any drug named in
+    `own`. A drug's confounds are this set minus its own genes, which is the
+    rule at the top of this module: subtracting its own is what makes a gene
+    shared by two drugs hidden from neither.
+    """
+    genes = set()
     for d in DRUG_NAME_TO_WHO:
-        if d != drug:
-            other |= known_genes(d)
+        genes |= known_genes(d)
     for abbrev in who.TABLE_21:
-        if abbrev != DRUG_NAME_TO_WHO[drug]:
-            other |= _who_genes(abbrev)
-    return other - own
+        genes |= _who_genes(abbrev)
+    for g in (own or {}).values():
+        genes |= set(g)
+    return genes
 
 
-def hidden_matrix(drugs, loci):
+def confound_genes(drug, own=None):
+    """Genes hidden from `drug`: known for another drug, not known for this one."""
+    return catalogue_genes(own) - known_genes(drug, own)
+
+
+def scrambled_own(drugs, seed=0, own=None):
+    """The control catalogue: every drug assigned ANOTHER drug's resistance genes.
+
+    The mask built from this hides about as many loci as the real one and hides
+    them for the same stated reason, but points each drug at the wrong genes. An
+    arm that does as well under the scramble did not gain from the drug->locus
+    pairing being CORRECT, only from having fewer loci to read, so this is the
+    control that separates "learned to use this drug's biology" from "fewer loci
+    helped".
+
+    A drug is never handed a gene set equal to its own, so LEVOFLOXACIN and
+    MOXIFLOXACIN (one shared list) are never merely swapped. Drugs the
+    catalogues give no genes at all are left alone: handing one someone else's
+    genes would invent a target, and handing its empty set to a real drug would
+    hide every catalogued locus from that drug.
+    """
+    base = {d.upper(): known_genes(d, own) for d in drugs}
+    movable = sorted(d for d, g in base.items() if g)
+    if len(movable) < 2:
+        raise ValueError("a scramble needs two drugs with resistance genes")
+    rng = np.random.default_rng(seed)
+    for _ in range(1000):
+        order = list(rng.permutation(movable))
+        if all(base[d] != base[o] for d, o in zip(movable, order)):
+            break
+    else:                                     # pragma: no cover - deterministic fallback
+        raise ValueError("no scramble leaves every drug a different gene set")
+    out = dict(base)
+    out.update({d: set(base[o]) for d, o in zip(movable, order)})
+    return out
+
+
+def hidden_matrix(drugs, loci, own=None):
     """(n_drugs, n_loci) bool over NAMED loci: True where the drug may not read
     the locus. For the 19-locus models, whose loci are gene names."""
     loci = list(loci)
     M = np.zeros((len(drugs), len(loci)), bool)
     for i, d in enumerate(drugs):
-        bad = confound_genes(d)
+        bad = confound_genes(d, own)
         M[i] = [g in bad for g in loci]
     if M.all(1).any():
         raise ValueError("the confound mask hides every locus from "
@@ -106,7 +162,7 @@ def hidden_matrix(drugs, loci):
     return M
 
 
-def describe(drugs, loci, M, policy=None):
+def describe(drugs, loci, M, policy=None, own=None):
     """What a run JSON records about its mask.
 
     `policy` adds the regimes (see `MaskPolicy`); without it the output is
@@ -119,6 +175,10 @@ def describe(drugs, loci, M, policy=None):
            "n_hidden": {d: int(M[i].sum()) for i, d in enumerate(drugs)},
            "kept_named": ({d: [g for g, m in zip(loci, M[i]) if not m]
                            for i, d in enumerate(drugs)} if len(loci) <= 64 else None)}
+    if own is not None:
+        # which catalogue produced the mask, so a scrambled-control run cannot be
+        # mistaken for a real-catalogue one when the JSONs are pooled
+        out["own_override"] = {d: sorted(g) for d, g in sorted(own.items())}
     if policy is not None:
         out["policy"] = policy.config()
     return out

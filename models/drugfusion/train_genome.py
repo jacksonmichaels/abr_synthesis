@@ -47,6 +47,8 @@ from common import paths
 from common.training.core import EarlyStopper, masked_weighted_bce
 from common.training.multidrug import _alpha_matrix
 from common.training.multimodal import LR, build_optimizer
+from modalities import confound as cf
+from models.drugfusion import features as ft
 from models.drugfusion import representations as reps
 from models.drugfusion.genome import GenomeData
 from models.drugfusion.network import DF_DEFAULTS, SPARSE_ARMS, DrugFusionNet
@@ -63,6 +65,24 @@ def parse_args(argv=None):
     ap.add_argument("--drug-repr", default="genes_dense", choices=sorted(reps.REGISTRY))
     ap.add_argument("--shuffle-features", type=int, default=None, metavar="SEED",
                     help="permute drug vectors across drugs: the I-SHUF control")
+    ap.add_argument("--hold-out", nargs="+", default=[], metavar="DRUG",
+                    help="train on every other drug and score these from their drug "
+                         "features alone. Several may be held out at once.")
+    ap.add_argument("--extra-drugs", action="store_true",
+                    help="add the updated phenotype table's test drugs (OFLOXACIN, "
+                         "PROTHIONAMIDE, PARA-AMINOSALICYLIC_ACID, CYCLOSERINE, "
+                         "AMOXICILLIN, RIFABUTIN) and hold out every one of them. "
+                         "Needs ABR_PHENOTYPE_CSV pointing at the updated table.")
+    ap.add_argument("--train-extra", nargs="+", default=[], metavar="DRUG",
+                    help="with --extra-drugs: extras to TRAIN on rather than hold out")
+    ap.add_argument("--scramble-catalogue", type=int, default=None, metavar="SEED",
+                    help="the control for --mask-confounders: mask from a SCRAMBLED "
+                         "catalogue, where every drug is assigned another drug's "
+                         "resistance genes. Hides about as much and hides it for the "
+                         "same stated reason, but points each drug at the wrong genes, "
+                         "so an arm that does as well under the scramble did not gain "
+                         "from the drug->locus pairing being correct "
+                         "(modalities.confound.scrambled_own)")
     ap.add_argument("--mask-confounders", action="store_true",
                     help="hide from each drug every locus that is a known resistance "
                          "gene (or carries a WHO regulatory region) for ANOTHER drug and "
@@ -91,6 +111,10 @@ def parse_args(argv=None):
     ap.add_argument("--weight-decay", type=float, default=0.0)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--folds", type=int, nargs="+", default=None, help="only these CV folds")
+    ap.add_argument("--test-every-fold", action="store_true",
+                    help="also score TEST with every fold's model (not only the best "
+                         "fold's): writes cv_folds[k].test, <tag>_test_predictions_fold<k>.csv "
+                         "and <weights-dir>/<run>/<tag>/fold<k>.pt")
     ap.add_argument("--max-hours", type=float, default=None,
                     help="wall-clock budget: training stops cleanly at the end of the "
                          "current epoch once it is spent, and the run is written with "
@@ -100,6 +124,34 @@ def parse_args(argv=None):
     args = ap.parse_args(argv)
     args.drugs = list(ALL_DRUGS) if [d.lower() for d in args.drugs] == ["all"] else \
         [d.upper() for d in args.drugs]
+    extra = ()
+    if args.extra_drugs:
+        extra = tuple(ft.enable_extra_drugs())
+        args.drugs = list(dict.fromkeys(args.drugs + list(extra)))
+        args.hold_out = list(dict.fromkeys(list(args.hold_out) + list(extra)))
+    args.train_extra = [d.upper() for d in args.train_extra]
+    if args.train_extra:
+        if not args.extra_drugs:
+            raise SystemExit("--train-extra names drugs from the extra table; pass "
+                             "--extra-drugs as well")
+        unknown = [d for d in args.train_extra if d not in set(extra)]
+        if unknown:
+            raise SystemExit(f"--train-extra {unknown} are not extra drugs; "
+                             f"the six are {list(extra)}")
+        args.hold_out = [d for d in args.hold_out if d not in set(args.train_extra)]
+    args.hold_out = [d.upper() for d in args.hold_out]
+    if args.hold_out:
+        missing = [d for d in args.hold_out if d not in args.drugs]
+        if missing:
+            raise SystemExit(f"--hold-out {missing} not among --drugs")
+        if len(args.drugs) - len(args.hold_out) < 1:
+            raise SystemExit("--hold-out needs at least one other drug to train on")
+        if args.arm == "A0" or args.drug_repr == "onehot":
+            raise SystemExit("a one-hot representation has no row for a held-out drug, "
+                             "so it cannot score one. Use --drug-repr genes_dense.")
+    if args.scramble_catalogue is not None and not args.mask_confounders:
+        raise SystemExit("--scramble-catalogue is the control FOR the mask; pass "
+                         "--mask-confounders as well")
     return args
 
 
@@ -117,7 +169,7 @@ def predict(model, data, idx, drug_idx=None):
     return out
 
 
-def train_fold(model, data, alpha, tr, va, args, fold, deadline=None):
+def train_fold(model, data, alpha, tr, va, args, fold, deadline=None, monitor_cols=None):
     torch.manual_seed(args.seed + fold)
     rng = np.random.default_rng(args.seed + fold)
     opt = build_optimizer(model, lr=args.lr, weight_decay=args.weight_decay)
@@ -142,7 +194,11 @@ def train_fold(model, data, alpha, tr, va, args, fold, deadline=None):
             tot += float(loss) * len(b)
             seen += len(b)
         hist["train_loss"].append(tot / max(seen, 1))
-        _, val = per_drug(data.Y[va], predict(model, data, va), model.drugs)
+        # monitored on the TRAINED drugs only: a held-out drug must not steer early
+        # stopping, or it is not held out
+        mc = list(range(len(model.drugs))) if monitor_cols is None else monitor_cols
+        _, val = per_drug(data.Y[va][:, mc], predict(model, data, va)[:, mc],
+                          [model.drugs[j] for j in mc])
         hist["val_auc"].append(val)
         hist["epoch_seconds"].append(round(time.time() - t_ep, 1))
         if ep % 5 == 0 or ep == args.epochs - 1:
@@ -183,18 +239,37 @@ def main(argv=None):
 
     hidden, confound_info = None, None
     if args.mask_confounders:
-        hidden = data.hidden_matrix()
+        # the catalogue: the extras are not in Table 21, so they need their genes
+        # named; --scramble-catalogue then points every drug at the wrong ones
+        own = {d: sorted(ft.TARGET_LOCI.get(d, [])) for d in drugs
+               if d not in cf.DRUG_NAME_TO_WHO}
+        if args.scramble_catalogue is not None:
+            own = cf.scrambled_own(drugs, args.scramble_catalogue, own=own or None)
+        own = own or None
+        hidden = data.hidden_matrix(own=own)
         confound_info = {"n_loci": int(hidden.shape[1]),
-                         "n_hidden": {d: int(hidden[i].sum()) for i, d in enumerate(drugs)}}
-        print(f"[dfg] confound mask: hidden loci per drug {confound_info['n_hidden']}",
-              flush=True)
+                         "n_hidden": {d: int(hidden[i].sum()) for i, d in enumerate(drugs)},
+                         "scramble_seed": args.scramble_catalogue,
+                         "own_override": ({d: sorted(g) for d, g in sorted(own.items())}
+                                          if own else None)}
+        print(f"[dfg] confound mask"
+              f"{' SCRAMBLED' if args.scramble_catalogue is not None else ''}: "
+              f"hidden loci per drug {confound_info['n_hidden']}", flush=True)
 
     def build():
         return DrugFusionNet(None, None, drugs, feats, arm=args.arm, locus_mask=hidden,
                              tower=data.build_tower(capacity), **df_capacity).to(args.device)
 
+    # a held-out drug's loss column is masked on every row
     alpha = _alpha_matrix(data.Y, data.train_idx, len(drugs))
+    for d in args.hold_out:
+        alpha[:, drugs.index(d)] = 0.0
+    monitor_cols = [j for j, d in enumerate(drugs) if d not in set(args.hold_out)]
     control = {d: class_control_mask(data.Y, drugs, d) for d in drugs}
+    if args.hold_out:
+        print(f"[dfg] held out {args.hold_out}: no loss, no early stopping, scored "
+              f"from drug features alone; trained on "
+              f"{[drugs[j] for j in monitor_cols]}", flush=True)
     run_folds = list(args.folds if args.folds is not None else range(len(data.folds)))
     deadline = t0 + args.max_hours * 3600 if args.max_hours else None
     folds, best, n_params, skipped = [], (-np.inf, None, None), None, []
@@ -209,21 +284,45 @@ def main(argv=None):
         if n_params is None:
             n_params = sum(p.numel() for p in model.parameters())
             print(f"[dfg] {n_params:,} parameters, token width {model.geno.c_tok}", flush=True)
-        best_epoch, hist, cut = train_fold(model, data, alpha, tr, va, args, fold, deadline)
+        best_epoch, hist, cut = train_fold(model, data, alpha, tr, va, args, fold, deadline,
+                                           monitor_cols)
         va_ctrl = {d: (control[d][0][va], control[d][1]) for d in drugs}
         per, macro = per_drug(data.Y[va], predict(model, data, va), drugs, control=va_ctrl)
+        trained_auc = [per[drugs[j]]["auc"] for j in monitor_cols
+                       if per[drugs[j]]["auc"] == per[drugs[j]]["auc"]]
+        macro_trained = float(np.mean(trained_auc)) if trained_auc else float("nan")
         rec = {"fold": fold, "best_epoch": best_epoch, "macro_auc": macro,
-               "macro_auc_trained_drugs": macro, "per_drug": per, "history": hist,
+               "macro_auc_trained_drugs": macro_trained, "per_drug": per, "history": hist,
                "stopped_early": cut,
                "val_ids_sha1": hashlib.sha1("\n".join(sorted(data.ids[i] for i in va))
                                             .encode()).hexdigest()[:12]}
         if not multi:
             rec.update(per[tag])
+        if args.test_every_fold:
+            ti_ = data.test_idx
+            fl = predict(model, data, ti_)
+            rec["test"] = per_drug(data.Y[ti_], fl, drugs,
+                                   control={d: (control[d][0][ti_], control[d][1])
+                                            for d in drugs})[0]
+            fp = pd.DataFrame({"New_ID": [data.ids[i] for i in ti_]})
+            for j, d in enumerate(drugs):
+                fp[f"P_S_{d}"] = 1.0 / (1.0 + np.exp(-fl[:, j]))
+                fp[f"y_{d}"] = data.Y[ti_, j]
+            fp.to_csv(out_dir / f"{tag}_test_predictions_fold{fold}.csv", index=False)
+            fw = Path(args.weights_dir) / out_dir.name / tag / f"fold{fold}.pt"
+            fw.parent.mkdir(parents=True, exist_ok=True)
+            torch.save({"config": model.config, "loci": data.loci.tolist(),
+                        "state_dict": model.state_dict(), "fold": fold,
+                        "drug_features": feats.config(), "args": vars(args)}, fw)
+            print(f"[dfg] {tag} fold {fold}: TEST macro AUC "
+                  f"{np.nanmean([v['auc'] for v in rec['test'].values()]):.4f}", flush=True)
         folds.append(rec)
         print(f"[dfg] {tag} fold {fold}: val macro AUC {macro:.4f} "
-              f"(best epoch {best_epoch})", flush=True)
-        if macro == macro and macro > best[0]:
-            best = (macro, fold, model)
+              f"(trained drugs {macro_trained:.4f}, best epoch {best_epoch})", flush=True)
+        # the best fold is chosen on the TRAINED drugs: picking it on a held-out
+        # drug's score would select the checkpoint that happens to transfer
+        if macro_trained == macro_trained and macro_trained > best[0]:
+            best = (macro_trained, fold, model)
     _, best_fold, best_model = best
     if best_model is None:
         if not folds:
@@ -256,7 +355,10 @@ def main(argv=None):
     epoch_s = [s for f in folds for s in f["history"]["epoch_seconds"]]
     result = {
         "arch": "drugfusion", "arm": args.arm, "tag": tag, "drugs": drugs,
-        "trained_drugs": drugs, "held_out_drug": None, "held_out_drugs": [],
+        "trained_drugs": [drugs[j] for j in monitor_cols],
+        "held_out_drug": args.hold_out[0] if len(args.hold_out) == 1 else None,
+        "held_out_drugs": list(args.hold_out),
+        "extra_drugs": bool(args.extra_drugs), "train_extra": list(args.train_extra),
         "single_task": not multi, "n_params": n_params,
         "mask_confounders": bool(args.mask_confounders), "confound_mask": confound_info,
         "n_isolates": len(data.ids), **data.meta(),

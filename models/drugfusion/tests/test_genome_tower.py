@@ -6,6 +6,7 @@ Synthetic and CPU-only; runs without pytest, like the rest of the suite:
     python models/drugfusion/tests/test_genome_tower.py
 """
 import sys
+import tempfile
 import types
 from pathlib import Path
 
@@ -280,9 +281,26 @@ def test_a6_parameter_count_is_below_a3s():
 
 
 # ---- the runner ------------------------------------------------------------------
-def test_labels_are_flipped_to_the_repo_convention():
-    from models.drugfusion.genome import flip_labels
-    assert flip_labels(np.array([[1, 0, -1]])).tolist() == [[0, 1, -1]]
+def test_both_runners_read_labels_on_the_repo_convention():
+    # R=0 / S=1 / -1 missing, so sigmoid is P(susceptible) and the shared
+    # `_metrics` reads it correctly. GenomeFusion encoded R=1 until 2026-11-22;
+    # the adapter flipped it then and must not flip it now.
+    import pandas as pd
+    from models.genomefusion.data import LABEL_CONVENTION, Labels
+    assert LABEL_CONVENTION == "R=0/S=1"
+
+    class _Store:                       # Labels needs ids and len() only
+        ids = ["a", "b", "c"]
+
+        def __len__(self):
+            return len(self.ids)
+
+    with tempfile.TemporaryDirectory() as tmp:
+        csv = Path(tmp) / "ph.csv"
+        pd.DataFrame({"New_ID": ["a", "b", "c"],
+                      "ISONIAZID": ["R", "S", None]}).to_csv(csv, index=False)
+        Y = Labels(_Store(), ["ISONIAZID"], str(csv)).Y
+    assert Y[:, 0].tolist() == [0, 1, -1]
 
 
 class _FakeGenomeData:

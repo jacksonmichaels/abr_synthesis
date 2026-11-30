@@ -14,7 +14,8 @@ Every index is LOCAL (0 .. n kept isolates), exactly as in `Data`; the mapping
 to store rows stays in here.
 
 Labels follow the rest of the repo, R=0 / S=1, so the sigmoid is P(susceptible).
-GenomeFusion's own `Labels` encodes R=1 / S=0 and is flipped on the way in.
+GenomeFusion's own `Labels` is on the same convention since 2026-11-22; it
+encoded R=1 / S=0 before that and was flipped here on the way in.
 
 The locus set is one set for every drug (`19r`, `19p`, `lab64r`, `genome`,
 `size:N`, ...). The per-drug sets (`who_t12r`) are refused: a per-drug locus
@@ -31,12 +32,6 @@ from models.genomefusion.layout import channel_names
 from models.genomefusion.network import GenomeFusionNet
 from models.genomefusion.partition import load_or_build
 from models.genomefusion.train import NAMED_SETS, locus_subset
-
-
-def flip_labels(Y):
-    """GenomeFusion's R=1 / S=0 / -1 -> the repo's R=0 / S=1 / -1."""
-    Y = np.asarray(Y)
-    return np.where(Y < 0, -1, 1 - Y).astype(np.int8)
 
 
 def split_indices(ids, split_file):
@@ -67,7 +62,7 @@ class GenomeData:
         self.loci = locus_subset(self.partition, locus_set, ladder_seed, drug=self.drugs[0])
         self.bb = BatchBuilder(store, self.partition, loci=self.loci, device=device)
 
-        Y = flip_labels(Labels(store, self.drugs, paths.REAL_PHENOTYPE_CSV).Y)
+        Y = Labels(store, self.drugs, paths.REAL_PHENOTYPE_CSV).Y
         sp = pd.read_csv(split_file, dtype={"New_ID": str}).drop_duplicates("New_ID")
         in_split = set(sp["New_ID"])
         keep = np.asarray([i for i, s in enumerate(store.ids)
@@ -100,13 +95,17 @@ class GenomeData:
               flush=True)
 
     # ---- the confound mask --------------------------------------------------
-    def hidden_matrix(self):
+    def hidden_matrix(self, own=None):
         """(n_drugs, n_loci) bool over this locus set's compact ids: True where
-        the drug may not read the locus (models.genomefusion.train.confound_loci)."""
+        the drug may not read the locus (models.genomefusion.train.confound_loci).
+
+        `own` is the catalogue override: it names the resistance genes of a drug
+        Table 21 does not list (the never-trained drugs), or replaces them for
+        the scrambled control."""
         from models.genomefusion.train import confound_loci
         M = np.zeros((len(self.drugs), len(self.loci)), bool)
         for i, d in enumerate(self.drugs):
-            M[i] = np.isin(self.loci, confound_loci(self.partition, d))
+            M[i] = np.isin(self.loci, confound_loci(self.partition, d, own))
         return M
 
     # ---- the tower ----------------------------------------------------------

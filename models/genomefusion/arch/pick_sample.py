@@ -15,7 +15,8 @@ import torch
 
 from common import matrix_map as mm
 from models.genomefusion.arch import fig_map as gf
-from models.genomefusion.data import BatchBuilder, TokenStore
+from models.genomefusion.data import (BatchBuilder, TokenStore, predictions_convention,
+                                      to_repo_convention)
 from models.genomefusion.partition import load_or_build
 from models.locusfusion.arch import fig_map as lf
 
@@ -28,11 +29,14 @@ def main(argv=None):
     drug = a.drug.upper()
     lf_ckpt, lf_pred = lf._paths(lf.RUN, drug)
     A = pd.read_csv(lf_pred, dtype={"New_ID": str}).set_index("New_ID")
-    B = pd.read_csv(gf.RESULTS / gf.RUN / f"{drug}_test_predictions.csv",
-                    dtype={"New_ID": str}).set_index("New_ID")
+    gf_pred = gf.RESULTS / gf.RUN / f"{drug}_test_predictions.csv"
+    B = pd.read_csv(gf_pred, dtype={"New_ID": str}).set_index("New_ID")
+    # a GenomeFusion CSV written before 2026-11-22 is the complement of the repo
+    # convention on both columns; after this both runs are R=0 / S=1
+    B = to_repo_convention(B, [drug], predictions_convention(gf_pred))
     J = A.join(B, lsuffix="_lf", rsuffix="_gf", how="inner")
-    J = J[(J[f"y_{drug}_lf"] == 0) & (J[f"y_{drug}_gf"] == 1)
-          & (J[f"P_S_{drug}_lf"] < 0.2) & (J[f"P_S_{drug}_gf"] > 0.8)]
+    J = J[(J[f"y_{drug}_lf"] == 0) & (J[f"y_{drug}_gf"] == 0)
+          & (J[f"P_S_{drug}_lf"] < 0.2) & (J[f"P_S_{drug}_gf"] < 0.2)]
     print(f"{drug}: {len(J)} resistant test isolates called resistant by both runs")
 
     ck = torch.load(lf_ckpt, map_location="cpu", weights_only=False)
@@ -65,7 +69,7 @@ def main(argv=None):
         rows.append(dict(iso=iso, lf_tok=int(v.sum()), lf_loci=int(v.any(1).sum()),
                          lf_reg=lf_reg, gf_tok=len(g), gf_loci=len(active), gf_ig=gf_reg,
                          p_s_lf=float(J.loc[iso, f"P_S_{drug}_lf"]),
-                         p_r_gf=float(J.loc[iso, f"P_S_{drug}_gf"]),
+                         p_s_gf=float(J.loc[iso, f"P_S_{drug}_gf"]),
                          gf_names=",".join(gf.locus_label(part.loci[i]) for i in active),
                          lf_names=",".join(l for l, on in zip(meta["loci"], v.any(1)) if on)))
     T = pd.DataFrame(rows)

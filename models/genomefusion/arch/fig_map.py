@@ -9,8 +9,9 @@ Table-22 regulatory region for one of them, 44 loci). The same isolate is drawn
 through LocusFusion by `models/locusfusion/arch/fig_map.py`. `--drug`, `--run`,
 `--results` and `--isolate` redraw it for another checkpoint or sample.
 
-GenomeFusion encodes resistant as 1, so sigmoid(logit) is P(resistant) even
-though the run's CSV column is named `P_S_<drug>`.
+Labels are the repo's R=0 / S=1, so `P_S_<drug>` really is P(susceptible). A
+prediction CSV written before 2026-11-22 is the complement and is flipped on
+the way in (`models.genomefusion.data.to_repo_convention`).
 
 Loads the whole token store (0.8 GB), so it is a job, not a login-node command.
 """
@@ -24,7 +25,8 @@ import torch.nn.functional as F
 
 from common import matrix_map as mm
 from common import paper_style as ps
-from models.genomefusion.data import BatchBuilder, TokenStore
+from models.genomefusion.data import (LABEL_CONVENTION, BatchBuilder, TokenStore,
+                                      predictions_convention, to_repo_convention)
 from models.genomefusion.layout import (CONSEQUENCES, RESIDUE_SYMBOLS, channel_names)
 from models.genomefusion.network import GF_DEFAULTS, GenomeFusionNet, _sinusoid
 from models.genomefusion.partition import load_or_build
@@ -120,6 +122,11 @@ def trace(run=RUN, drug=DRUG, isolate=ISOLATE, results=RESULTS):
     tok_lab = [token_label(store.tok, int(g), pair_locus[p]) for g, p in zip(g_tok, tok_pair)]
 
     df = pd.read_csv(pred, dtype={"New_ID": str}).set_index("New_ID")
+    conv = predictions_convention(pred)
+    df = to_repo_convention(df, [drug], conv)
+    if conv != LABEL_CONVENTION:
+        print(f"[fig_map] {pred} is on the pre-2026-11-22 convention ({conv}); "
+              f"y and P_S flipped onto {LABEL_CONVENTION}", flush=True)
     assert isolate in df.index, f"{isolate} is not a test isolate of {pred}"
     return {"net": net, "ck": ck, "cap": cap, "b": b, "y": y, "run": run, "drug": drug,
             "isolate": isolate, "ckpt": ckpt, "pred": pred, "partition": partition,
@@ -246,12 +253,12 @@ def build(tr, e):
     names, tok, grp = tr["pair_names"], e["rows"], e["groups"]
     slots = ["[reference]"] + names
     P, N, d, C = len(names), e["x"].shape[0], net.d_model, e["x"].shape[1]
-    pheno = "resistant" if tr["label"] == 1 else "susceptible"
+    pheno = "susceptible" if tr["label"] == 1 else "resistant"
     m = mm.Map(WIDTH, f"GenomeFusion ({tr['run']}, {drug}), isolate {tr['isolate']}: "
                       f"every matrix of one forward pass",
                f"locus set {tr['locus_set']} ({tr['n_loci']} loci)  |  {P} active loci  |  "
                f"{N} tokens  |  {C} channels  |  width {d}  |  phenotype {pheno}  |  "
-               f"P(resistant) {float(e['p'][0, 0]):.3f}  |  fold {tr['ck'].get('fold')} "
+               f"P(susceptible) {float(e['p'][0, 0]):.3f}  |  fold {tr['ck'].get('fold')} "
                f"checkpoint, held-out lineage-2 test isolate")
     LW, SW, RH = 3.7, 13.0, 0.13
     A = m.lane("genomefusion", x=0.6, width=WIDTH - 1.2, hue=GENO, label_w=LW,
@@ -388,7 +395,7 @@ def build(tr, e):
              h=0.3, xlabel=f"hidden unit (1 to {nh})", op=f"Linear {d} to {nh}, then ReLU")
     A.matrix("logit", e["logit"], "logit", rows=[drug], cols=["logit"], w=1.6, h=0.3,
              values="{:+.2f}", cbar=False, op=f"Linear {nh} to 1")
-    A.matrix("p", e["p"], "probability", rows=[drug], cols=["P(resistant)"], w=1.6,
+    A.matrix("p", e["p"], "probability", rows=[drug], cols=["P(susceptible)"], w=1.6,
              h=0.3, kind="unit", values="{:.3f}", cbar=False, op="sigmoid")
     return m
 
@@ -413,7 +420,7 @@ def main(argv=None):
     print(f"{stem}: isolate {a.isolate}, checkpoint {tr['ckpt']}")
     print(f"  {f['n_panels']} matrices; logit {float(e['logit'][0, 0]):+.4f}, "
           f"P(R) {float(e['p'][0, 0]):.4f}, saved {tr['p_saved']:.4f}, "
-          f"label {'R' if tr['label'] == 1 else 'S'}")
+          f"label {'S' if tr['label'] == 1 else 'R'}")
     for k, p in f["panels"].items():
         print(f"    {k:<12s} {str(tuple(p['shape'])):>10s}  {p['title']}")
     print("  rows:")

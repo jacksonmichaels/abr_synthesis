@@ -1,0 +1,18 @@
+drug,abbr,set,gene_loci_read,own_resistance_loci,regulatory_windows,site_distance_loci,own_loci_with_gi
+AMIKACIN,AMK,trained,19,rrs eis,rrs eis,rrs rrl rpsL eis,
+CAPREOMYCIN,CAP,trained,19,rrs rrl tlyA,rrs tlyA rrl,rrs rrl rpsL,tlyA
+ETHAMBUTOL,EMB,trained,19,embC embA embB,embC embA,embB,embC embA embB
+ETHIONAMIDE,ETO,trained,19,inhA ethA ethR,inhA ethA ethR,inhA ethR,inhA ethA
+ISONIAZID,INH,trained,19,inhA katG,inhA katG,katG inhA,inhA katG
+KANAMYCIN,KAN,trained,19,rrs,rrs eis,rrs rrl rpsL eis,
+LEVOFLOXACIN,LEVO,trained,19,gyrB gyrA,gyrB gyrA,gyrA gyrB,gyrB gyrA
+MOXIFLOXACIN,MOXI,trained,19,gyrB gyrA,gyrB gyrA,gyrA gyrB,gyrB gyrA
+PYRAZINAMIDE,PZA,trained,19,pncA,pncA,pncA,pncA
+RIFAMPICIN,RIF,trained,19,rpoB rpoC,rpoB rpoC,rpoB,rpoB rpoC
+STREPTOMYCIN,STR,trained,19,rpsL rrs gid,rpsL rrs gid,rrs rpsL gid,rpsL gid
+OFLOXACIN,OFX,extra,19,gyrB gyrA,,,gyrB gyrA
+PROTHIONAMIDE,PTO,extra,19,fabG1 inhA ethA ethR,,,fabG1 inhA ethA
+PARA-AMINOSALICYLIC_ACID,PAS,extra,19,,,,
+CYCLOSERINE,CS,extra,19,,,,
+AMOXICILLIN,AMX,extra,19,,,,
+RIFABUTIN,RFB,extra,19,rpoB rpoC,,,rpoB rpoC

@@ -1,0 +1,9 @@
+modality,representation,source,loci_covered,isolates_covered,used_by,figure,loci_of_19,pct_isolates
+DNA (gene body),"changed base vs H37Rv, A C T G - N one-hot",Sai's aligned gene MSAs (project_data_curation/genomic_data/aligned),19.0,17942.0,"LF, DF, stacked CNN, LASSO","fig_dna_representation, fig_dna_characteristics",19/19,100.0
+regulatory (promoter windows),"changed base in a WHO Table-22 window, start-codon anchored",built here from the BIG-TB VCFs (modalities/regulatory/msa),17.0,17942.0,"LF, DF, stacked CNN (19reg)",fig_regulatory_representation,17/19,100.0
+protein (residue one-hot),"residue the isolate's codon reads, 23-way one-hot",translated from the DNA on the H37Rv codon grid,17.0,17942.0,"LF, DF",fig_protein_representation,17/19,100.0
+biophysical,MW / pI / hydrophobicity and the delta from H37Rv,residue property table (modalities/biochem.py),17.0,17942.0,"LF, DF","fig_biophysical_representation, fig_biophysical_distribution",17/19,100.0
+structure / site proximity,exp(-d/10 A) from the token to the drug's binding site,AlphaFold DB models + literature binding sites (modalities/structure),13.0,17942.0,LF (v5_fixed); DF single-distance arm,fig_structure_representation,13/19,100.0
+gene interaction,Kresse 2026 GI score per locus pair,Kresse et al. 2026 Supp. Table 3,15.0,17942.0,DF arm A4 only,fig_gi_sample,15/19,100.0
+drug features,"64-dim drug vector (targets, class, chemistry)",WHO Table 21 + PubChem (models/drugfusion/features.py),,,DF only,(drug notebook),,
+lineage,top-level lineage call,Sai's lineage calls (BIG_TB_isolates_with_lineages.csv),,17941.0,"splits only, never a feature",fig_phylogenetics_representation,,99.99

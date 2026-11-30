@@ -1,0 +1,45 @@
+drug,heldout,summary_matches,split_file,multidrug_matches
+AMIKACIN,1,True,absent (infeasible),True
+CAPREOMYCIN,1,True,absent (infeasible),True
+ETHAMBUTOL,1,True,True,True
+ETHIONAMIDE,1,True,absent (infeasible),True
+ISONIAZID,1,True,True,True
+KANAMYCIN,1,True,absent (infeasible),True
+LEVOFLOXACIN,1,True,absent (infeasible),True
+MOXIFLOXACIN,1,True,absent (infeasible),True
+PYRAZINAMIDE,1,True,True,True
+RIFAMPICIN,1,True,True,True
+STREPTOMYCIN,1,True,True,True
+AMIKACIN,2,True,True,True
+CAPREOMYCIN,2,True,True,True
+ETHAMBUTOL,2,True,True,True
+ETHIONAMIDE,2,True,True,True
+ISONIAZID,2,True,True,True
+KANAMYCIN,2,True,True,True
+LEVOFLOXACIN,2,True,absent (infeasible),True
+MOXIFLOXACIN,2,True,True,True
+PYRAZINAMIDE,2,True,True,True
+RIFAMPICIN,2,True,True,True
+STREPTOMYCIN,2,True,True,True
+AMIKACIN,3,True,absent (infeasible),True
+CAPREOMYCIN,3,True,absent (infeasible),True
+ETHAMBUTOL,3,True,True,True
+ETHIONAMIDE,3,True,absent (infeasible),True
+ISONIAZID,3,True,True,True
+KANAMYCIN,3,True,absent (infeasible),True
+LEVOFLOXACIN,3,True,absent (infeasible),True
+MOXIFLOXACIN,3,True,absent (infeasible),True
+PYRAZINAMIDE,3,True,True,True
+RIFAMPICIN,3,True,True,True
+STREPTOMYCIN,3,True,True,True
+AMIKACIN,4,True,True,True
+CAPREOMYCIN,4,True,True,True
+ETHAMBUTOL,4,True,True,True
+ETHIONAMIDE,4,True,True,True
+ISONIAZID,4,True,True,True
+KANAMYCIN,4,True,True,True
+LEVOFLOXACIN,4,True,absent (infeasible),True
+MOXIFLOXACIN,4,True,True,True
+PYRAZINAMIDE,4,True,True,True
+RIFAMPICIN,4,True,True,True
+STREPTOMYCIN,4,True,True,True

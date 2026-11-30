@@ -74,8 +74,13 @@ lineage confound ~3x and adds zero Wilcoxon cells. Full record in `IDEAS.md`.
 
 ## In-silico WHO test — live
 
-Steps 1-2 done (catalogue + cell table; `tokenize_locus`). Steps 3-4 —
-`models/locusfusion/edit.py`, `insilico.py` — being built now.
+Steps 1-4 **built and tested** (2026-11-30): the catalogue and cell table, the
+write and splice (`models/locusfusion/edit.py`) and the harness
+(`models/locusfusion/insilico.py`). Both suites pass as a CPU job
+(`DRY=0 bash experiments/insilico_who/submit.sh tests`, job 2455683), which
+includes an end-to-end CPU score of PZA on all seven arms. **No GPU run has
+been made yet** — `submit.sh score` is the one job left, and nothing here
+trains or can move an existing number.
 
 - 3rd edition for schema, 2nd for content. Merged arm A **243** cells; EMB and
   AMK are control-only (every candidate already in training).
@@ -92,7 +97,8 @@ Steps 1-2 done (catalogue + cell table; `tokenize_locus`). Steps 3-4 —
 
 ## Open
 
-- In-silico steps 3-4; arm E (group 3, 9,437 cells) parked.
+- In-silico: the `score` GPU job (steps 1-4 are built and tested); arm E
+  (group 3, 9,437 cells) parked.
 - `test_drug_token_tower_survives_a_drug_with_no_genes` never root-caused.
 - OFX vs LFX vectors not identical (cosine 0.899); `dg_blind_L2` has three score
   groups, not one.

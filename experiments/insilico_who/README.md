@@ -102,6 +102,18 @@ bash experiments/insilico_who/submit.sh canary    # GPU, PZA, arms A and N
 bash experiments/insilico_who/submit.sh score     # GPU, 11 checkpoints, 7 arms
 ```
 
+**Status (2026-11-30).** Everything is built and tested; **no GPU run has been
+made**, so there are no numbers here yet and `results/` holds only the cell
+table. `submit.sh tests` passed as a CPU job (2455683): the synthetic half of
+`test_insilico_edit.py` (18 checks, including the two gates the whole
+experiment leans on — a write of H37Rv's own base back is byte-identical, and a
+coding synonymous write is an exact no-op), its real-data half against the
+`v5_fixed_match_L2` cache, `test_insilico.py`, and both `modalities` suites.
+`test_s` inside that job is an end-to-end CPU score of PYRAZINAMIDE on all
+seven arms off the real checkpoint, so CPU inference works and the harness is
+device-agnostic; it is a wiring check and not a result (`--smoke-pool` is
+recorded in the JSON). `canary` then `score` are the two jobs left.
+
 `DRY=1` is the default and submits nothing. The `score` stage is one GPU job:
 the eleven checkpoints share one token cache, so the 1.1 GB load and the
 alignment read happen once and the drugs loop inside it.

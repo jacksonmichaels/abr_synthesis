@@ -26,7 +26,8 @@ metrics use only its labelled rows.
 
 Writes <out>/<TAG>.json (TAG = the drug, or MULTIDRUG) and
 <out>/<TAG>_test_predictions.csv, with <out> = paths.RESULTS_DIR/locusfusion/<run>,
-and the best fold's weights to <weights-dir>/<run>/<TAG>/best.pt.
+and the best fold's weights to <weights-dir>/<run>/<TAG>/best.pt (with
+--save-all-folds, every fold's too, as fold<k>.pt beside it).
 """
 import argparse
 import hashlib
@@ -101,6 +102,9 @@ def parse_args(argv=None):
     ap.add_argument("--out", default=None, help="results folder (overrides --run)")
     ap.add_argument("--weights-dir", default=str(paths.LF_WEIGHTS_DIR),
                     help="the best fold's weights go to <weights-dir>/<out folder name>/<TAG>/")
+    ap.add_argument("--save-all-folds", action="store_true",
+                    help="also write every CV fold's weights as fold<k>.pt next to best.pt "
+                         "(same payload; best.pt is unchanged)")
     ap.add_argument("--token-cache", default=str(paths.LF_TOKEN_CACHE))
     ap.add_argument("--genotype-dir", default=paths.REAL_GENOTYPE_DIR,
                     help="aligned gene FASTAs. The token cache keys on this path string, so a"
@@ -318,6 +322,19 @@ def main(argv=None):
             return per_drug(data.Y[idx], predict(model, data, idx), args.drugs)
 
     alpha = _alpha_matrix(data.Y, data.train_idx, len(args.drugs))
+    weights = Path(args.weights_dir) / out_dir.name / tag / "best.pt"
+    # --save-all-folds is left out of the checkpoint's "args" when off, so a
+    # default run writes exactly the best.pt it always wrote
+    saved_args = {k: v for k, v in vars(args).items()
+                  if k != "save_all_folds" or args.save_all_folds}
+
+    def save(model, fold, path):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        torch.save({"config": model.config, "kept": np.asarray(kept).tolist(),
+                    "state_dict": model.state_dict(), "fold": fold,
+                    "token_config": ts.config, "args": saved_args}, path)
+
+    fold_weights = {}
     folds, best = [], (-np.inf, None, None)
     run_folds = args.folds if args.folds is not None else range(len(data.folds))
     n_params = None
@@ -347,6 +364,9 @@ def main(argv=None):
                                      "per_drug": s_per}
             print(f"[lf] {tag} fold {fold}: {second} AUC {s_macro:.4f}", flush=True)
         folds.append(rec)
+        if args.save_all_folds:
+            save(model, fold, weights.with_name(f"fold{fold}.pt"))
+            fold_weights[str(fold)] = str(weights.with_name(f"fold{fold}.pt"))
         print(f"[lf] {tag} fold {fold}: val AUC {macro:.4f} (best epoch {best_epoch})", flush=True)
         if macro == macro and macro > best[0]:
             best = (macro, fold, model)
@@ -399,11 +419,7 @@ def main(argv=None):
         print(f"[lf] {tag} {second} CV macro AUC {secondary['cv_auc_mean']:.4f} | "
               f"TEST {s_macro:.4f}", flush=True)
 
-    weights = Path(args.weights_dir) / out_dir.name / tag / "best.pt"
-    weights.parent.mkdir(parents=True, exist_ok=True)
-    torch.save({"config": best_model.config, "kept": np.asarray(kept).tolist(),
-               "state_dict": best_model.state_dict(), "fold": best_fold,
-               "token_config": ts.config, "args": vars(args)}, weights)
+    save(best_model, best_fold, weights)
 
     result = {
         "arch": "locusfusion_v4", "tag": tag, "drugs": args.drugs, "multidrug": multi,
@@ -436,6 +452,8 @@ def main(argv=None):
     # the JSON it always wrote
     if secondary is not None:
         result["secondary_eval"] = secondary
+    if args.save_all_folds:
+        result["fold_weights"] = fold_weights
     (out_dir / f"{tag}.json").write_text(json.dumps(result, indent=1, default=float) + "\n")
     print(f"[lf] wrote {out_dir / f'{tag}.json'} ({result['seconds']} s)", flush=True)
     return result

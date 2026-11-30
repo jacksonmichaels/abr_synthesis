@@ -240,6 +240,58 @@ def test_b_a_synonymous_write_is_an_exact_no_op():
     assert done == 2
 
 
+def test_b_c_writing_the_reference_base_back_is_bit_identical():
+    """The splice path's identity element: write H37Rv's own base and the
+    tensors must come back byte for byte, on a pool that already carries tokens.
+
+    `edit_at` refuses this as `not_substitution`, so the write is built by hand
+    at the `Write` level -- which is the point. It separates "the splice
+    preserves what was there" from the synonymous no-op above, which could also
+    pass if the write silently never landed: here the subset, the two character
+    matrices, the occupancy recount and the re-tokenisation all run, on rows
+    whose baseline is NOT empty, and the result must be unchanged. The missense
+    control at the same column is what stops it passing vacuously.
+    """
+    axes = fake_axes()
+    # a pool that is NOT all-H37Rv: half the isolates carry a missense at synA
+    # col 9 (GGT -> AGT, Gly -> Ser), a single-locus position, so the baseline
+    # has real tokens for the identity write to preserve
+    var_a = REF_A[:9] + "A" + REF_A[10:]
+    seqs = fake_seqs(axes, {"synA": [REF_A, var_a, REF_A, var_a, REF_A, var_a],
+                            "synB": [REF_B] * 6})
+    base = baseline_of(axes, seqs)
+    rows = np.arange(len(seqs.rows))
+    assert base["n_occ"][:, axes.index("synA")].sum() == 3, \
+        "the fixture pool carries no tokens, so there is nothing to preserve"
+    done = 0
+    for locus in axes.loci:
+        _syn, mis = _syn_and_missense(axes, locus)
+        assert mis is not None and len(mis.writes) == 1, locus
+        w = mis.writes[0]
+        # the same column, H37Rv's own base: no token anywhere
+        ident = ed.Edit(variant=f"{locus}_ref_back", gene=locus,
+                        genome_position=mis.genome_position, ref=mis.ref,
+                        alt=mis.ref,
+                        writes=(ed.Write(locus=w.locus, block=w.block,
+                                         column=w.column, base=w.ref, ref=w.ref,
+                                         coord=w.coord, codon=w.codon,
+                                         phase=w.phase,
+                                         consequence="synonymous"),),
+                        loci=(locus,), expected={locus: 0})
+        out = ed.edit_batch(axes, seqs, rows, ident, baseline=base)
+        for f in ed.TOKEN_FIELDS:
+            assert np.array_equal(out["batch"][f], base[f]), \
+                f"{locus}: writing the reference base back moved {f}"
+        assert (out["added"][locus] == 0).all()
+        # the control: the real alt at that very column must change something
+        ctrl = ed.edit_batch(axes, seqs, rows, mis, baseline=base)
+        assert not np.array_equal(ctrl["batch"]["feat"], base["feat"]), \
+            f"{locus}: the missense control changed nothing -- the write never landed"
+        assert (ctrl["added"][locus] == 1).all()
+        done += 1
+    assert done == 2
+
+
 def test_b_b_a_synonymous_edit_is_never_usable_as_a_negative_control():
     """`codon_edits` cannot hand one back: it keeps only changes that make a
     token, which is what makes the 5,308 synonymous group-4/5 cells unusable.

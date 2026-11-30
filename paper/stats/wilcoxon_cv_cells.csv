@@ -1,0 +1,8 @@
+holdout,a,b,n_cells,mean_diff,hl,wins_a,p,method,pairing,p_holm
+2,LF,LF-multi,50,0.0155082,0.0115265,37,5.36725e-06,exact,n_R/n_S match on all 50 cells,3.22035e-05
+2,LF,DF,50,0.00581656,0.0049535,35,0.00354364,exact,n_R/n_S match on all 50 cells,0.00708729
+2,LF,GF-19r,50,-0.00377044,-0.0031015,22,0.171914,exact,n_R/n_S match on all 50 cells,0.171914
+2,LF,GF-genome,50,0.0369191,0.024749,39,8.23784e-07,exact,n_R/n_S match on all 50 cells,5.76649e-06
+2,LF,CNN-19,50,0.00765178,0.0058465,36,0.00212243,exact,n_R/n_S match on all 50 cells,0.0063673
+2,LF,CNN-19reg,50,0.0098262,0.008546,40,1.36759e-05,exact,n_R/n_S match on all 50 cells,6.83793e-05
+2,LF,LASSO-19,50,0.0064761,0.005141,34,0.000124548,exact,no per-fold counts recorded (split file sha identical),0.000498192

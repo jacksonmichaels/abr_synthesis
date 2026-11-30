@@ -1,0 +1,123 @@
+paper scores build, 2026-11-30T15:01:56
+scoring: AUC over drugs feasible on the holdout minus ['LEVOFLOXACIN']; CV = 5 folds; TEST CI = joint bootstrap n=2000 seed=0
+
+ADMITTED
+  v5_fixed_match_L2    LF         main      L2  10 drugs  TEST CI: joint bootstrap over 3619 test isolates, n_boot=2000, seed=0
+      log AMIKACIN      clean        outputs/logs/lfm_AMI_L2-1978597.out  (slurm_job 1978597)
+      log CAPREOMYCIN   clean        outputs/logs/lfm_CAP_L2-1978598.out  (slurm_job 1978598)
+      log ETHAMBUTOL    clean        outputs/logs/lfm_ETH_L2-1978593.out  (slurm_job 1978593)
+      log ETHIONAMIDE   clean        outputs/logs/lfm_ETH_L2-1978601.out  (slurm_job 1978601)
+      log ISONIAZID     clean        outputs/logs/lfm_ISO_L2-1978591.out  (slurm_job 1978591)
+      log KANAMYCIN     clean        outputs/logs/lfm_KAN_L2-1978596.out  (slurm_job 1978596)
+      log MOXIFLOXACIN  clean        outputs/logs/lfm_MOX_L2-1978600.out  (slurm_job 1978600)
+      log PYRAZINAMIDE  clean        outputs/logs/lfm_PYR_L2-1978594.out  (slurm_job 1978594)
+      log RIFAMPICIN    clean        outputs/logs/lfm_RIF_L2-1978592.out  (slurm_job 1978592)
+      log STREPTOMYCIN  clean        outputs/logs/lfm_STR_L2-1978595.out  (slurm_job 1978595)
+  v5_fixed_multi_L2    LF-multi   ablation  L2  10 drugs  TEST CI: joint bootstrap over 3619 test isolates, n_boot=2000, seed=0
+      log ALL           clean        outputs/logs/lf_MULTI_L2-1975801.out  (slurm_job 1975801)
+  df_Z_LEAN_L2         DF         ablation  L2  10 drugs  TEST CI: joint bootstrap over 3619 test isolates, n_boot=2000, seed=0
+      warning: JSON predates 2026-11-20: token_width/channels misreported (60); the trained model reads 49 channels (no distance), audit via n_params=870401
+      log ALL           clean        outputs/logs/df_Z_LEAN_L2-1986409.out  (slurm_job 1986409)
+  gf19r_L2             GF-19r     ablation  L2  10 drugs  TEST CI: joint bootstrap over 3619 test isolates, n_boot=2000, seed=0
+      log AMIKACIN      clean        outputs/logs/cm_g19_AMI_L2-2007833.out  (slurm_job 2007833)
+      log CAPREOMYCIN   clean        outputs/logs/cm_g19_CAP_L2-2007835.out  (slurm_job 2007835)
+      log ETHAMBUTOL    clean        outputs/logs/cm_g19_ETH_L2-2007825.out  (slurm_job 2007825)
+      log ETHIONAMIDE   clean        outputs/logs/cm_g19_ETH_L2-2007841.out  (slurm_job 2007841)
+      log ISONIAZID     clean        outputs/logs/cm_g19_ISO_L2-2007821.out  (slurm_job 2007821)
+      log KANAMYCIN     clean        outputs/logs/cm_g19_KAN_L2-2007831.out  (slurm_job 2007831)
+      log MOXIFLOXACIN  clean        outputs/logs/cm_g19_MOX_L2-2007839.out  (slurm_job 2007839)
+      log PYRAZINAMIDE  clean        outputs/logs/cm_g19_PYR_L2-2007827.out  (slurm_job 2007827)
+      log RIFAMPICIN    clean        outputs/logs/cm_g19_RIF_L2-2007823.out  (slurm_job 2007823)
+      log STREPTOMYCIN  clean        outputs/logs/cm_g19_STR_L2-2007829.out  (slurm_job 2007829)
+  gf_genome_L2         GF-genome  ablation  L2  10 drugs  TEST CI: joint bootstrap over 3619 test isolates, n_boot=2000, seed=0
+      log AMIKACIN      clean        outputs/logs/cm_gen_AMI_L2-2007857.out  (slurm_job 2007857)
+      log CAPREOMYCIN   clean        outputs/logs/cm_gen_CAP_L2-2007859.out  (slurm_job 2007859)
+      log ETHAMBUTOL    clean        outputs/logs/cm_gen_ETH_L2-2007849.out  (slurm_job 2007849)
+      log ETHIONAMIDE   clean        outputs/logs/cm_gen_ETH_L2-2007865.out  (slurm_job 2007865)
+      log ISONIAZID     clean        outputs/logs/cm_gen_ISO_L2-2007845.out  (slurm_job 2007845)
+      log KANAMYCIN     clean        outputs/logs/cm_gen_KAN_L2-2007855.out  (slurm_job 2007855)
+      log MOXIFLOXACIN  clean        outputs/logs/cm_gen_MOX_L2-2007863.out  (slurm_job 2007863)
+      log PYRAZINAMIDE  clean        outputs/logs/cm_gen_PYR_L2-2007851.out  (slurm_job 2007851)
+      log RIFAMPICIN    clean        outputs/logs/cm_gen_RIF_L2-2007847.out  (slurm_job 2007847)
+      log STREPTOMYCIN  clean        outputs/logs/cm_gen_STR_L2-2007853.out  (slurm_job 2007853)
+  cnn19all_L2          CNN-19     baseline  L2  10 drugs  TEST CI: point estimate only: no *_test_predictions.csv
+      log AMIKACIN      clean        outputs/logs/cnn19all_AMI-1997826.out  (command-line match)
+          matched: + python -m models.stacked_cnn.train --drugs AMIKACIN --modalities all --loci eis embA embB embC ethA ethR fabG1 gid gyrA gyrB inhA katG pncA rpoB rpoC rpsL rrl rrs tlyA --split-dir outputs/results/sp
+      log CAPREOMYCIN   clean        outputs/logs/cnn19all_CAP-1997827.out  (command-line match)
+          matched: + python -m models.stacked_cnn.train --drugs CAPREOMYCIN --modalities all --loci eis embA embB embC ethA ethR fabG1 gid gyrA gyrB inhA katG pncA rpoB rpoC rpsL rrl rrs tlyA --split-dir outputs/results
+      log ETHAMBUTOL    clean        outputs/logs/cnn19all_ETH-1997823.out  (command-line match)
+          matched: + python -m models.stacked_cnn.train --drugs ETHAMBUTOL --modalities all --loci eis embA embB embC ethA ethR fabG1 gid gyrA gyrB inhA katG pncA rpoB rpoC rpsL rrl rrs tlyA --split-dir outputs/results/
+      log ETHIONAMIDE   clean        outputs/logs/cnn19all_ETH-1997830.out  (command-line match)
+          matched: + python -m models.stacked_cnn.train --drugs ETHIONAMIDE --modalities all --loci eis embA embB embC ethA ethR fabG1 gid gyrA gyrB inhA katG pncA rpoB rpoC rpsL rrl rrs tlyA --split-dir outputs/results
+      log ISONIAZID     clean        outputs/logs/cnn19all_ISO-1997821.out  (command-line match)
+          matched: + python -m models.stacked_cnn.train --drugs ISONIAZID --modalities all --loci eis embA embB embC ethA ethR fabG1 gid gyrA gyrB inhA katG pncA rpoB rpoC rpsL rrl rrs tlyA --split-dir outputs/results/s
+      log KANAMYCIN     clean        outputs/logs/cnn19all_KAN-1997825.out  (command-line match)
+          matched: + python -m models.stacked_cnn.train --drugs KANAMYCIN --modalities all --loci eis embA embB embC ethA ethR fabG1 gid gyrA gyrB inhA katG pncA rpoB rpoC rpsL rrl rrs tlyA --split-dir outputs/results/s
+      log MOXIFLOXACIN  clean        outputs/logs/cnn19all_MOX-1997829.out  (command-line match)
+          matched: + python -m models.stacked_cnn.train --drugs MOXIFLOXACIN --modalities all --loci eis embA embB embC ethA ethR fabG1 gid gyrA gyrB inhA katG pncA rpoB rpoC rpsL rrl rrs tlyA --split-dir outputs/result
+      log PYRAZINAMIDE  clean        outputs/logs/cnn19all_L2_PZA-1987320.out  (command-line match)
+          matched: + python -m models.stacked_cnn.train --drugs PYRAZINAMIDE --modalities all --loci eis embA embB embC ethA ethR fabG1 gid gyrA gyrB inhA katG pncA rpoB rpoC rpsL rrl rrs tlyA --split-dir outputs/result
+      log RIFAMPICIN    clean        outputs/logs/cnn19all_RIF-1997822.out  (command-line match)
+          matched: + python -m models.stacked_cnn.train --drugs RIFAMPICIN --modalities all --loci eis embA embB embC ethA ethR fabG1 gid gyrA gyrB inhA katG pncA rpoB rpoC rpsL rrl rrs tlyA --split-dir outputs/results/
+      log STREPTOMYCIN  clean        outputs/logs/cnn19all_STR-1997824.out  (command-line match)
+          matched: + python -m models.stacked_cnn.train --drugs STREPTOMYCIN --modalities all --loci eis embA embB embC ethA ethR fabG1 gid gyrA gyrB inhA katG pncA rpoB rpoC rpsL rrl rrs tlyA --split-dir outputs/result
+  cnn19reg_L2          CNN-19reg  baseline  L2  10 drugs  TEST CI: point estimate only: no *_test_predictions.csv
+      log AMIKACIN      clean        outputs/logs/cnn19reg_AMI-2011711.out  (command-line match)
+          matched: + python -m models.stacked_cnn.train --drugs AMIKACIN --modalities all --loci eis embA embB embC ethA ethR fabG1 gid gyrA gyrB inhA katG pncA rpoB rpoC rpsL rrl rrs tlyA --regulatory-union --split-dir
+      log CAPREOMYCIN   clean        outputs/logs/cnn19reg_CAP-2011712.out  (command-line match)
+          matched: + python -m models.stacked_cnn.train --drugs CAPREOMYCIN --modalities all --loci eis embA embB embC ethA ethR fabG1 gid gyrA gyrB inhA katG pncA rpoB rpoC rpsL rrl rrs tlyA --regulatory-union --split-
+      log ETHAMBUTOL    clean        outputs/logs/cnn19reg_ETH-2011708.out  (command-line match)
+          matched: + python -m models.stacked_cnn.train --drugs ETHAMBUTOL --modalities all --loci eis embA embB embC ethA ethR fabG1 gid gyrA gyrB inhA katG pncA rpoB rpoC rpsL rrl rrs tlyA --regulatory-union --split-d
+      log ETHIONAMIDE   clean        outputs/logs/cnn19reg_ETH-2011715.out  (command-line match)
+          matched: + python -m models.stacked_cnn.train --drugs ETHIONAMIDE --modalities all --loci eis embA embB embC ethA ethR fabG1 gid gyrA gyrB inhA katG pncA rpoB rpoC rpsL rrl rrs tlyA --regulatory-union --split-
+      log ISONIAZID     clean        outputs/logs/cnn19reg_ISO-2011706.out  (command-line match)
+          matched: + python -m models.stacked_cnn.train --drugs ISONIAZID --modalities all --loci eis embA embB embC ethA ethR fabG1 gid gyrA gyrB inhA katG pncA rpoB rpoC rpsL rrl rrs tlyA --regulatory-union --split-di
+      log KANAMYCIN     clean        outputs/logs/cnn19reg_KAN-2011710.out  (command-line match)
+          matched: + python -m models.stacked_cnn.train --drugs KANAMYCIN --modalities all --loci eis embA embB embC ethA ethR fabG1 gid gyrA gyrB inhA katG pncA rpoB rpoC rpsL rrl rrs tlyA --regulatory-union --split-di
+      log MOXIFLOXACIN  clean        outputs/logs/cnn19reg_MOX-2011714.out  (command-line match)
+          matched: + python -m models.stacked_cnn.train --drugs MOXIFLOXACIN --modalities all --loci eis embA embB embC ethA ethR fabG1 gid gyrA gyrB inhA katG pncA rpoB rpoC rpsL rrl rrs tlyA --regulatory-union --split
+      log PYRAZINAMIDE  clean        outputs/logs/cnn19reg_PZA-2005857.out  (command-line match)
+          matched: + python -m models.stacked_cnn.train --drugs PYRAZINAMIDE --modalities all --loci eis embA embB embC ethA ethR fabG1 gid gyrA gyrB inhA katG pncA rpoB rpoC rpsL rrl rrs tlyA --regulatory-union --split
+      log RIFAMPICIN    clean        outputs/logs/cnn19reg_RIF-2011707.out  (command-line match)
+          matched: + python -m models.stacked_cnn.train --drugs RIFAMPICIN --modalities all --loci eis embA embB embC ethA ethR fabG1 gid gyrA gyrB inhA katG pncA rpoB rpoC rpsL rrl rrs tlyA --regulatory-union --split-d
+      log STREPTOMYCIN  clean        outputs/logs/cnn19reg_STR-2011709.out  (command-line match)
+          matched: + python -m models.stacked_cnn.train --drugs STREPTOMYCIN --modalities all --loci eis embA embB embC ethA ethR fabG1 gid gyrA gyrB inhA katG pncA rpoB rpoC rpsL rrl rrs tlyA --regulatory-union --split
+  lasso_19_L2          LASSO-19   baseline  L2  10 drugs  TEST CI: point estimate only: no *_test_predictions.csv
+      warning: LASSO saves no weights; coefficients only via top_features
+      log AMIKACIN      clean        outputs/logs/lasso19_AMI-1986598.out  (command-line match)
+          matched: + python -m models.lasso.lasso --drugs AMIKACIN --locus-set all --split-dir outputs/results/splits/heldout_2_match --out outputs/results/lasso/lasso_19_L2
+      log CAPREOMYCIN   clean        outputs/logs/lasso19_CAP-1986599.out  (command-line match)
+          matched: + python -m models.lasso.lasso --drugs CAPREOMYCIN --locus-set all --split-dir outputs/results/splits/heldout_2_match --out outputs/results/lasso/lasso_19_L2
+      log ETHAMBUTOL    clean        outputs/logs/lasso19_ETH-1986594.out  (command-line match)
+          matched: + python -m models.lasso.lasso --drugs ETHAMBUTOL --locus-set all --split-dir outputs/results/splits/heldout_2_match --out outputs/results/lasso/lasso_19_L2
+      log ETHIONAMIDE   clean        outputs/logs/lasso19_ETH-1986602.out  (command-line match)
+          matched: + python -m models.lasso.lasso --drugs ETHIONAMIDE --locus-set all --split-dir outputs/results/splits/heldout_2_match --out outputs/results/lasso/lasso_19_L2
+      log ISONIAZID     clean        outputs/logs/lasso19_ISO-1986592.out  (command-line match)
+          matched: + python -m models.lasso.lasso --drugs ISONIAZID --locus-set all --split-dir outputs/results/splits/heldout_2_match --out outputs/results/lasso/lasso_19_L2
+      log KANAMYCIN     clean        outputs/logs/lasso19_KAN-1986597.out  (command-line match)
+          matched: + python -m models.lasso.lasso --drugs KANAMYCIN --locus-set all --split-dir outputs/results/splits/heldout_2_match --out outputs/results/lasso/lasso_19_L2
+      log MOXIFLOXACIN  clean        outputs/logs/lasso19_MOX-1986601.out  (command-line match)
+          matched: + python -m models.lasso.lasso --drugs MOXIFLOXACIN --locus-set all --split-dir outputs/results/splits/heldout_2_match --out outputs/results/lasso/lasso_19_L2
+      log PYRAZINAMIDE  clean        outputs/logs/lasso19_PYR-1986595.out  (command-line match)
+          matched: + python -m models.lasso.lasso --drugs PYRAZINAMIDE --locus-set all --split-dir outputs/results/splits/heldout_2_match --out outputs/results/lasso/lasso_19_L2
+      log RIFAMPICIN    clean        outputs/logs/lasso19_RIF-1986593.out  (command-line match)
+          matched: + python -m models.lasso.lasso --drugs RIFAMPICIN --locus-set all --split-dir outputs/results/splits/heldout_2_match --out outputs/results/lasso/lasso_19_L2
+      log STREPTOMYCIN  clean        outputs/logs/lasso19_STR-1986596.out  (command-line match)
+          matched: + python -m models.lasso.lasso --drugs STREPTOMYCIN --locus-set all --split-dir outputs/results/splits/heldout_2_match --out outputs/results/lasso/lasso_19_L2
+
+REJECTED
+  v5_fixed_L2          LF         main
+      - EXCLUDED: subset (7 drugs, per-drug split files), superseded by v5_fixed_match_L2
+      - missing drugs: AMIKACIN, CAPREOMYCIN, MOXIFLOXACIN (7/10 present)
+      - flags differ across the run's per-drug JSONs: capacity
+
+RECONCILIATION (runner's own cv_auc_mean is a macro over ALL trained drugs, LEVOFLOXACIN included; scores here are over the 10 scorable drugs)
+  v5_fixed_match_L2    10-drug CV macro 0.9243 | 11-drug mean of JSON cv_auc_mean incl. LEVO 0.9238 | ISONIAZID cv_auc_mean 0.97605
+  v5_fixed_multi_L2    10-drug CV macro 0.9088 | JSON cv_auc_mean (11 drugs) 0.9038 | JSON test_macro_auc (11 drugs) 0.8827
+  df_Z_LEAN_L2         10-drug CV macro 0.9185 | JSON cv_auc_mean (11 drugs) 0.9188 | JSON test_macro_auc (11 drugs) 0.9048
+  gf19r_L2             10-drug CV macro 0.9280 | 11-drug mean of JSON cv_auc_mean incl. LEVO 0.9273 | ISONIAZID cv_auc_mean 0.97404
+  gf_genome_L2         10-drug CV macro 0.8874 | 11-drug mean of JSON cv_auc_mean incl. LEVO 0.8764 | ISONIAZID cv_auc_mean 0.97264
+  cnn19all_L2          10-drug CV macro 0.9166 | 11-drug mean of JSON cv_auc_mean incl. LEVO 0.9092 | ISONIAZID cv_auc_mean 0.97115
+  cnn19reg_L2          10-drug CV macro 0.9144 | 11-drug mean of JSON cv_auc_mean incl. LEVO 0.9085 | ISONIAZID cv_auc_mean 0.97118
+  lasso_19_L2          10-drug CV macro 0.9178 | 11-drug mean of JSON cv_auc_mean incl. LEVO 0.9150 | ISONIAZID cv_auc_mean 0.96984
+  v5_fixed_L2          7-drug CV macro 0.9369 | mean of JSON cv_auc_mean over 7 present drugs 0.9369 | ISONIAZID cv_auc_mean 0.97648

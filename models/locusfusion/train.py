@@ -41,7 +41,8 @@ import torch
 
 from common import paths
 from modalities.structure.binding_sites.build_distances import load_distances
-from models.locusfusion.layout import C_BASE, channel_names, describe_input
+from models.locusfusion.layout import (C_BASE, MODALITY_SLOTS, channel_names, describe_input,
+                                       dropped_slots)
 from models.locusfusion.tokenizer import ALL_DRUGS, MAX_VARIANTS, load_or_build
 from models.locusfusion.network import (LF_DEFAULTS, LocusFusionNet, locus_positions,
                                         proximity_table)
@@ -119,6 +120,15 @@ def parse_args(argv=None):
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--folds", type=int, nargs="+", default=None,
                     help="run only these CV folds (a canary); default all")
+    # ablations. The attention stages are capacity flags below: --enc-layers 0
+    # (no within-locus stage, tokens mean-pooled per locus) and --fusion-layers 0
+    # (no across-locus stage), as DrugFusion's la_nofuse.
+    ap.add_argument("--drop-modality", nargs="+", default=[], choices=list(MODALITY_SLOTS),
+                    help="remove input modalities (layout.MODALITY_SLOTS); the gene-record "
+                         "base stays. regulatory = no promoter tokens (own token cache) and "
+                         "no promoter channels; protein = residue one-hot, consequence, "
+                         "codon phase; biophysical = bio, d_bio; distance = no site-proximity "
+                         "channel. All four = DNA only")
     # capacity
     for k, v in LF_DEFAULTS.items():
         ap.add_argument("--" + k.replace("_", "-"), type=type(v), default=v)
@@ -258,7 +268,8 @@ def main(argv=None):
     # quietly gives a single-drug model LESS input than a multi-drug one.
     input_drugs = args.input_drugs or args.drugs
     ts = load_or_build(args.token_cache, input_drugs, args.genotype_dir,
-                       paths.REAL_PHENOTYPE_CSV, args.regulatory_dir)
+                       paths.REAL_PHENOTYPE_CSV, args.regulatory_dir,
+                       regulatory=[] if "regulatory" in args.drop_modality else None)
     loci, kept, mask_info = list(ts.loci), ts.kept, None
     locus_idx, locus_mask, second = None, None, None
     if args.mask_confounders:
@@ -291,7 +302,7 @@ def main(argv=None):
         mask_info["eval_regime"] = ("dropped" if args.mask_mode == "drop"
                                     else policy.config()["eval_mode"])
     data = Data(ts, args.drugs, split_file, args.device, locus_idx=locus_idx)
-    dist_drugs = list(input_drugs)
+    dist_drugs = [] if "distance" in args.drop_modality else list(input_drugs)
     if list(input_drugs) != list(args.drugs):
         print(f"[lf] input drugs ({len(input_drugs)}) differ from label drugs "
               f"({len(args.drugs)}): tokens and proximity channels follow the "
@@ -308,6 +319,7 @@ def main(argv=None):
                               max_variants=MAX_VARIANTS, c_base=C_BASE,
                               locus_mask=locus_mask, locus_mask_p=args.mask_p,
                               locus_mask_seed=args.mask_seed,
+                              drop_slots=dropped_slots(args.drop_modality),
                               **capacity).to(args.device)
 
     def score(model, idx, regime=None):
@@ -411,6 +423,7 @@ def main(argv=None):
         "loci": loci, "mask_confounders": bool(args.mask_confounders),
         "confound_mask": mask_info,
         **describe_input(best_model),     # token_width, channels, distance
+        "drop_modality": sorted(args.drop_modality),
         "keep_residue": True,
         "tokens": {k: v for k, v in ts.config.items() if k != "frames"},
         "capacity": capacity, "max_variants": MAX_VARIANTS,

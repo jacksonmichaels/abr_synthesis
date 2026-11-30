@@ -557,15 +557,21 @@ def cache_key(**cfg):
     return hashlib.sha1(json.dumps(cfg, sort_keys=True).encode()).hexdigest()[:10]
 
 
-def load_or_build(cache_dir, drugs, genotype_dir, phenotype_csv, regulatory_dir):
+def load_or_build(cache_dir, drugs, genotype_dir, phenotype_csv, regulatory_dir,
+                  regulatory=None):
     """The cached TokenSet for these drugs and inputs, building it on first use.
 
     The key and file name are computed exactly as when synonymous dropping, the
     residue one-hot and the 16-slot cap were options, so caches built then are
     found and reused. The key hashes the path STRINGS, so the same directory
-    reached by another path gets its own cache."""
+    reached by another path gets its own cache.
+
+    `regulatory` overrides the promoter windows (default: the drugs' WHO
+    windows). `[]` is the no-promoter modality ablation: no promoter token
+    exists, so a locus's 16 slots and its [NULL] counts cover the gene record
+    only. The list is part of the key, so it gets its own cache."""
     drugs = [d.upper() for d in drugs]
-    regulatory = regulatory_for(drugs, LOCI_19)
+    regulatory = regulatory_for(drugs, LOCI_19) if regulatory is None else list(regulatory)
     key = cache_key(drugs=drugs, loci=list(LOCI_19), regulatory=regulatory, V=MAX_VARIANTS,
                     drop=True, res=True,
                     geno=str(genotype_dir), reg=str(regulatory_dir),

@@ -10,7 +10,9 @@ layout is models/locusfusion/layout.py.
               + locus_emb[L]   (+ FiLM adapter[L])      [locus_emb="none" drops it]
         [NULL]_L = null_emb[L] + null_proj(log1p(changed columns), occupied fraction)
     stage 1:  TransformerEncoder over {[NULL]_L, variants of L} -> z_L = out[[NULL]]
+              (enc_layers=0: no stage 1; z_L = mean of {[NULL]_L, variants of L})
     stage 2:  TransformerEncoder over {z_L for every locus}     -> fused
+              (fusion_layers=0: no stage 2; z_L goes straight to the readout)
               (genome_pos="post_film": z_L + Linear(sinusoid(genome start), strand) first)
     readout:  one learned query per drug, cross-attending the fused set
 
@@ -35,7 +37,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from models.locusfusion.layout import C_BASE, DIST_LENGTH, DIST_MISSING, SLOTS
+from models.locusfusion.layout import C_BASE, DIST_LENGTH, DIST_MISSING, SLOTS, kept_channels
 
 LOCUS_ENCODERS = ("shared", "adapter", "per_locus")
 #: how the [NULL] summary token is built. "projected" is the original: the
@@ -279,7 +281,7 @@ class LocusFusionNet(nn.Module):
                  fusion_layers=2, fusion_dim_ff=256, pos_dims=32,
                  locus_encoder="adapter", summary_norm="keyed", hidden=256, out_bias=None,
                  locus_emb="token", genome_pos="none", locus_pos=None,
-                 locus_mask=None, locus_mask_p=1.0, locus_mask_seed=0):
+                 locus_mask=None, locus_mask_p=1.0, locus_mask_seed=0, drop_slots=()):
         """`locus_mask` is the confound mask IN THE FORWARD PASS: an
         (n_drugs, n_loci) bool array, True where that drug may not read the
         locus (`modalities/confound.py`). The locus axis keeps its full size --
@@ -292,6 +294,19 @@ class LocusFusionNet(nn.Module):
         training step and nothing in eval (`modalities.confound.MaskPolicy`);
         `p = 1`, the default, is the fixed mask in training and in eval and
         draws no random numbers. `locus_mask_mode` forces a regime for scoring.
+
+        `drop_slots` is the modality ablation: SLOTS groups (layout.py) removed
+        from the token before `tok_proj`, which then reads a narrower token.
+        The input `feat` keeps its cached width `c_base`; the columns are
+        selected at the top of `tokens()`. `is_null` cannot be dropped.
+        Removed rather than zeroed, so `n_params` and `describe_input` state
+        what the model can read.
+
+        `enc_layers=0` is the attention-stage ablation "no within-locus stage":
+        no stage-1 encoder exists, and each locus vector is the mean of its
+        valid normed tokens ([NULL] included, so a locus with no variant is its
+        [NULL] token). `fusion_layers=0` is the mirror ablation, already used by
+        DrugFusion (`la_nofuse`): no across-locus stage.
         """
         super().__init__()
         if locus_emb not in LOCUS_EMBS:
@@ -318,6 +333,21 @@ class LocusFusionNet(nn.Module):
         self.register_buffer("kept", torch.as_tensor(np.asarray(kept, np.float32)).clamp_min(1))
         self.max_variants, self.pos_dims = int(max_variants), int(pos_dims)
         self.c_base = int(c_base)
+        self.drop_slots = tuple(s for s in SLOTS if s in set(drop_slots))
+        if set(drop_slots) - set(SLOTS) or "is_null" in self.drop_slots:
+            raise ValueError(f"drop_slots must name SLOTS other than is_null, got {drop_slots}")
+        if not self.drop_slots:
+            self.chan_idx = None
+        else:
+            if self.c_base != C_BASE:
+                raise ValueError("drop_slots selects from the C_BASE-wide cached token")
+            keep = kept_channels(self.drop_slots)
+            # not persistent: the state_dict of an ablated model has the same
+            # keys as any other, and the selection is rebuilt from the config
+            self.register_buffer("chan_idx", torch.as_tensor(keep, dtype=torch.long),
+                                 persistent=False)
+            self.c_base = len(keep)
+        self.null_ch = kept_channels(self.drop_slots).index(SLOTS["is_null"][0])
         # "per_drug": one proximity channel per drug in the set, all present in
         # every token, so stage 1 is drug-independent and runs once per isolate.
         # "single": TWO channels -- the proximity for the drug being scored, and
@@ -340,6 +370,11 @@ class LocusFusionNet(nn.Module):
                            locus_emb=locus_emb, genome_pos=genome_pos,
                            locus_pos=(None if locus_pos is None else
                                       np.asarray(locus_pos, float).tolist()))
+        # c_base above is the INPUT width (49); the ablation is recorded only
+        # when used, so every other checkpoint's config is unchanged
+        self.config["c_base"] = int(c_base)
+        if self.drop_slots:
+            self.config["drop_slots"] = list(self.drop_slots)
 
         # the confound mask, if any. Added to `config` only when it exists, so
         # every checkpoint written before this parameter is unchanged.
@@ -402,8 +437,10 @@ class LocusFusionNet(nn.Module):
                 nn.TransformerEncoderLayer(d_model, nhead, ff, dropout=dropout,
                                            batch_first=True, norm_first=True),
                 layers, enable_nested_tensor=False)
+        # enc_layers=0: no stage-1 encoder at all (an empty list), see encode_loci
         self.encoders = nn.ModuleList(encoder(enc_layers, enc_dim_ff) for _ in
-                                      range(n_loci if locus_encoder == "per_locus" else 1))
+                                      range((n_loci if locus_encoder == "per_locus" else 1)
+                                            if enc_layers else 0))
         self.summ_norm = KeyedTokenNorm(n_loci, d_model) if summary_norm == "keyed" else None
         self.fusion = encoder(fusion_layers, fusion_dim_ff)
 
@@ -425,6 +462,8 @@ class LocusFusionNet(nn.Module):
         `prox_mode="single"`; it is ignored in "per_drug" mode, where every
         drug's channel is present at once.
         """
+        if self.chan_idx is not None:
+            feat = feat.index_select(-1, self.chan_idx)        # the modality ablation
         B, L, V, _ = feat.shape
         dev, dt = feat.device, feat.dtype
         if self.dist_drugs:
@@ -447,7 +486,7 @@ class LocusFusionNet(nn.Module):
                                   known], -1)                         # (B, L, V, 2)
             feat = torch.cat([feat, dist], -1)
         null = torch.zeros(B, L, 1, self.c_tok, device=dev, dtype=dt)
-        null[..., SLOTS["is_null"][0]] = 1.0
+        null[..., self.null_ch] = 1.0
         if self.prox_mode == "single":
             null[..., self.c_base:] = 0.0          # value 0, flag 0 = "unknown"
         else:
@@ -491,6 +530,12 @@ class LocusFusionNet(nn.Module):
         tok = self.tok_norm(tok) * valid.unsqueeze(-1).to(tok.dtype)
 
         pad = ~valid
+        if not len(self.encoders):
+            # no within-locus stage: the locus is the mean of its valid tokens
+            # (padding is already zeroed above; [NULL] is always valid)
+            v = valid.unsqueeze(-1).to(tok.dtype)
+            out = tok.sum(2) / v.sum(2)
+            return self.summ_norm(out, li) if self.summ_norm is not None else out
         if self.locus_encoder == "per_locus":
             z = torch.stack([enc(tok[:, i], src_key_padding_mask=pad[:, i])
                              for i, enc in enumerate(self.encoders)], 1)
